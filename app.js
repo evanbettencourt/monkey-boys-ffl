@@ -452,7 +452,7 @@ async function init() {
     state.currentWeek = Math.max(1, Math.min(14, num(state.nflState?.week) || cachedLatest));
     state.matchupWeek = state.currentWeek;
     // Allow the independent NFL-state request to update currentWeek when it arrives.
-    void nflStatePromise;
+    nflStatePromise.then(() => renderScheduleComparison());
     const initialWeek = cachedLatest;
     const savedRankingWeek = readSavedRankingEdition();
     const rankingWeek = savedRankingWeek === 0 || (savedRankingWeek && EDITORIAL_EDITIONS[savedRankingWeek]) ? savedRankingWeek : getDefaultRankingEdition();
@@ -475,10 +475,14 @@ async function init() {
     // Reuse saved historical matchups instead of requesting every week on
     // every page load. Refresh the latest completed week and the active week;
     // fetch any weeks that are missing from the local cache (first visit/recovery).
-    const weeksToRefresh = Array.from({ length: maxWeek }, (_, index) => index + 1)
+    // Do not request future matchup weeks: they contain no results yet and
+    // needlessly slow down first-time loads. Refresh through the active NFL week.
+    const activeDataWeek = Math.min(maxWeek, Math.max(1, state.currentWeek || cachedLatest));
+    const dataWeekLimit = Math.min(maxWeek, Math.max(cachedLatest, activeDataWeek));
+    const weeksToRefresh = Array.from({ length: dataWeekLimit }, (_, index) => index + 1)
       .filter(week => !Array.isArray(savedWeeks[String(week)]) ||
         week === cachedLatest ||
-        week === Math.min(maxWeek, Math.max(cachedLatest + 1, state.currentWeek)));
+        week === activeDataWeek);
     // Keep requests in small batches so a refresh remains gentle on Sleeper.
     for (let start = 0; start < weeksToRefresh.length; start += 4) {
       const batch = weeksToRefresh.slice(start, start + 4);
@@ -888,7 +892,10 @@ function renderScheduleComparison(){
  const teams=baseTeams.sort((a,b)=>{const x=standingsById.get(a.id)||{},y=standingsById.get(b.id)||{};return (y.wins-x.wins)||(y.pf-x.pf)||a.name.localeCompare(b.name);});
  const records=new Map(teams.map(t=>[t.id,new Map(teams.map(s=>[s.id,{w:0,l:0,t:0}]))]));
  const regular=Math.max(1,(num(state.league?.settings?.playoff_week_start)||15)-1),completedWeeks=[];
- for(let week=1;week<=regular;week++){
+ // The active NFL week is still in progress, even when every roster has a
+ // nonzero live score. Only weeks before the current NFL week are eligible.
+ const finalizedWeekLimit=Math.max(0,Math.min(regular,(state.currentWeek||1)-1));
+ for(let week=1;week<=finalizedWeekLimit;week++){
   // Reuse the exact matchup pairing and winner logic used by the Power Rankings bars.
   const matchupResults=calculateWeek(week).results;
   if(matchupResults.length!==teams.length/2)continue;
