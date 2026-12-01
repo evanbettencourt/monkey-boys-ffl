@@ -374,7 +374,7 @@ async function init() {
   const hasFullCachedCore = requests.every(([key]) => hasCachedCore(cache, key));
   const coreRefreshPromise = Promise.all(requests.map(async ([key, path]) => {
     try {
-      const value = await fetchJson(path);
+      const value = await fetchJson(path, { attempts: 2, timeoutMs: 8000 });
       const valid = key === "league" ? value && value.league_id : Array.isArray(value) && value.length > 0;
       if (!valid) throw new Error("Sleeper returned invalid " + key + " data.");
       writeStartupCache({ [key]: value });
