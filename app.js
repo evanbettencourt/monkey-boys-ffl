@@ -37,7 +37,11 @@ function getLatestCompletedWeek() {
 // The League page is a historical standings view: default to the latest fully
 // completed week, never the active NFL week.
 function getDefaultLeagueWeek(latestCompletedWeek = getLatestCompletedWeek()) {
-  return Math.max(1, latestCompletedWeek);
+  // Sleeper's active week follows the Tuesday 12:00 a.m. Eastern rollover.
+  // Before NFL state loads, fall back to the week after the latest completed week.
+  const activeWeek = Math.max(0, num(state.nflState?.week));
+  if (activeWeek > 0) return Math.min(getWeeksToLoad(), activeWeek);
+  return Math.max(1, latestCompletedWeek + 1);
 }
 async function fetchJson(path, options = {}) {
   const attempts = Math.max(1, Number(options.attempts) || 3);
