@@ -72,9 +72,10 @@ const placerMatch = app.match(/const PARLAY_PLACERS=(\[[\s\S]*?\]);/);
 assert.ok(placerMatch, "Parlay placer data is missing");
 const parlayPlacers = new Function("return " + placerMatch[1])();
 assert.equal(parlayPlacers[11], "Ders", "Ders placed the Week 12 parlay");
-for (const [name,id] of [["chris rodriguez","10219"],["tommy devito","11292"],["quinshon judkins","12512"],["drake london","8112"]]) {
+for (const [name,id] of [["kenneth walker","8151"],["chris rodriguez","10219"],["tommy devito","11292"],["quinshon judkins","12512"],["drake london","8112"]]) {
   assert.match(app, new RegExp('"' + name + '": "' + id + '"'), name + " should use the verified Sleeper player ID");
 }
+assert.match(app, /"kenneth walker": \{position:"RB",team:"SEA"\}/);
 assert.match(app, /"chris rodriguez": \{position:"RB",team:"JAX"\}/);
 assert.match(app, /"tommy devito": \{position:"QB",team:"NE"\}/);
 assert.match(app, /"quinshon judkins": \{position:"RB",team:"CLE"\}/);
