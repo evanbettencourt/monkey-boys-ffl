@@ -30,8 +30,8 @@ assert.match(app, /\/rosters/);
 
 // The default week follows Sleeper's active week (Tuesday 12:00 a.m. ET
 // rollover), with latest-completed-week + 1 used only before NFL state loads.
-assert.match(app, /Tuesday 12:00 a\\.m\\. Eastern rollover/);
-const weekFunction = app.match(/function getDefaultLeagueWeek\\(latestCompletedWeek = getLatestCompletedWeek\\(\\)\\) \\{([\\s\\S]*?)\\n\\}/);
+assert.match(app, /Tuesday 12:00 a\.m\. Eastern rollover/);
+const weekFunction = app.match(/function getDefaultLeagueWeek\(latestCompletedWeek = getLatestCompletedWeek\(\)\) \{([\s\S]*?)\n\}/);
 assert.ok(weekFunction, "Default league week helper is missing");
 const makeDefaultWeek = new Function("state", "getWeeksToLoad", "num",
   `return function (latestCompletedWeek) { ${weekFunction[1]} }`);
