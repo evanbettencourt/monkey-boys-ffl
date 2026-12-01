@@ -1,6 +1,12 @@
 name: Publish playoff editions
 on:
   workflow_dispatch:
+  push:
+    branches:
+      - main
+    paths:
+      - 'scripts/publish-playoff-edition.mjs'
+      - '.github/workflows/publish-playoff-editions.yml'
 permissions:
   contents: write
 jobs:
