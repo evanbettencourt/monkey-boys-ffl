@@ -46,15 +46,15 @@ assert.equal(activeWeek(11), 12, "An in-progress week should remain selected");
 
 
 // Hall of Fame playoff appearance rate uses only completed seasons and sorts by percentage.
-const playoffRateMatch = app.match(/function hallPlayoffAppearanceRate\\(stat,currentSeason\\)\\{([\\s\\S]*?)\\n\\}/);
+const playoffRateMatch = app.match(/function hallPlayoffAppearanceRate\(stat,currentSeason\)\{([\s\S]*?)\n\}/);
 assert.ok(playoffRateMatch, "Hall of Fame playoff appearance rate helper is missing");
-const makePlayoffRate = new Function("state", `return function (stat,currentSeason) { ${playoffRateMatch[1]} }`);
+const makePlayoffRate = new Function("state", \`return function (stat,currentSeason) { \${playoffRateMatch[1]} }\`);
 const playoffRate = makePlayoffRate({ league: { season: 2026 } });
 const evanSeasons = new Set([2017,2018,2019,2020,2021,2022,2023,2024,2025,2026]);
 const evanPlayoffs = new Set([2017,2018,2019,2020,2021,2022,2023]);
 assert.equal(playoffRate({ seasons: evanSeasons, playoffAppearances: evanPlayoffs }), 7/9, "Current season must not enter the playoff appearance denominator");
 assert.match(app, /value="playoffPct">Playoff Appearance %/);
-assert.match(app, /if\\(key==="playoffPct"\\)/);
+assert.match(app, /if\(key==="playoffPct"\)/);
 assert.match(app, /PLAYOFF APP %/);
 
 // Week 12 parlay picks must occupy their own week and map to the correct managers.
