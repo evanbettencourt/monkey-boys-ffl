@@ -119,4 +119,11 @@ assert.match(app, /"kenneth walker iii": \{position:"RB",team:"SEA"\}/);
  assert.match(app, /getClinchedStandingStatus\(standings,i,remainingGames\)/);
  assert.match(app, /getClinchedStandingStatus\(teams,i,remainingGames\)/);
 
+// The playoff predictor must render each archived edition in that week's
+// actual standings order, not by playoff probability or projected seed.
+assert.match(app, /const standingRankByRosterId=new Map\(actualStandings\.map\(\(team,index\)=>\[Number\(team\.id\),index\]\)\)/);
+assert.match(app, /const orderedResults=results\.slice\(\)\.sort\(/);
+assert.match(app, /orderedResults\.map\(\(r,i\)=>/);
+
+
 console.log(`Core regression checks passed: app.js parses; ${tabs.length} navigation tabs match ${panels.length} panels; Sleeper startup and current-week logic are present.`);
