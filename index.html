@@ -165,6 +165,29 @@
   <footer><span>MONKEY BOYS <span class="footer-dot">●</span> EST. 2017</span><span id="updated-at">LIVE LEAGUE DATA</span></footer>
 </div>
 <script src="js/power-rankings-reveal.js"></script>
+<script>
+(function () {
+  "use strict";
+  var tabs = Array.prototype.slice.call(document.querySelectorAll(".nav-tab"));
+  var panels = Array.prototype.slice.call(document.querySelectorAll(".tab-panel"));
+  function showTab(name) {
+    if (!tabs.some(function (tab) { return tab.dataset.tab === name; })) name = "league";
+    tabs.forEach(function (tab) { tab.classList.toggle("active", tab.dataset.tab === name); });
+    panels.forEach(function (panel) { panel.hidden = panel.dataset.panel !== name; });
+  }
+  showTab((window.location.hash || "").slice(1));
+  document.addEventListener("click", function (event) {
+    var tab = event.target.closest && event.target.closest(".nav-tab");
+    if (!tab) return;
+    showTab(tab.dataset.tab);
+    var nextHash = "#" + tab.dataset.tab;
+    if (window.location.hash !== nextHash) history.replaceState(null, "", nextHash);
+  }, true);
+  window.addEventListener("hashchange", function () {
+    showTab((window.location.hash || "").slice(1));
+  });
+})();
+</script>
 <script src="app.js?v=20261201-sleeper-core-timeout"></script>
 </body>
 </html>
