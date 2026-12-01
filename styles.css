@@ -2163,7 +2163,8 @@ body:has(.pr-page:not([hidden])) footer{width:min(100%,1180px);margin:0 auto;pad
 .hall-back-stats b{font:800 17px var(--mono);font-variant-numeric:tabular-nums;color:#fff}
 .hall-back-stats small{color:#aaa4c6;font:700 7px var(--mono);letter-spacing:.06em;line-height:1.25}
 .hall-back-stats{gap:7px 5px;padding:10px 0}
-.hall-back-stats b{font-size:16px}
+.hall-back-stats b{font-size:15px}
+.hall-back-honors ul{max-height:65px}
 /* HALL BACK STATS COMPACT */
 .hall-back-honors{min-height:0;padding-top:9px;overflow:hidden}
 .hall-back-honors ul{display:flex;flex-direction:column;gap:6px;max-height:91px;margin:7px 0 0;padding:0;overflow:auto;list-style:none}
