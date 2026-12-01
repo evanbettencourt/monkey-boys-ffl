@@ -83,6 +83,24 @@ function buildTeams() {
     });
   }
 }
+function getClinchedStandingStatus(standings,index,remainingWeeks){
+ const team=standings[index];if(!team)return null;
+ const possibleWins=team.wins+(2*Math.max(0,remainingWeeks));
+ const rivals=standings.filter((other,i)=>i!==index);
+ const teamsAbleToReachCurrentWins=rivals.filter(other=>other.wins+(2*Math.max(0,remainingWeeks))>=team.wins).length;
+ if(teamsAbleToReachCurrentWins===0)return "first";
+ if(teamsAbleToReachCurrentWins<=1)return "bye";
+ if(teamsAbleToReachCurrentWins<=5)return "playoffs";
+ const cutoffWins=standings[5]?.wins??Infinity;
+ if(index>=6&&possibleWins<cutoffWins)return "eliminated";
+ return null;
+}
+function standingStatusTag(status,league=false){
+ if(!status)return "";
+ const labels={first:"#1 SEED",bye:"BYE WEEK",playoffs:"PLAYOFFS",eliminated:"ELIMINATED"};
+ return '<span class="'+(league?"standing-status-tag":"pr-status-tag")+' '+status+'">'+labels[status]+'</span>';
+}
+
 function calculateWeek(week) {
   const matchups = state.weeks[week] || [];
   const scores = matchups.map(m => ({ id: Number(m.roster_id), score: num(m.points), matchupId: m.matchup_id }));
@@ -296,8 +314,8 @@ function renderPowerRankings(week) {
   const cutoffWins=standings[5]?.wins??Infinity;
   const standingRows=standings.map((t,i)=>{
     const color=colorFor(t),rank=editorialRanks.get(t.name),record=t.record.split("-");
-    const eliminated=i>=6&&t.wins+(2*remainingWeeks)<cutoffWins;
-    return '<tr><th scope="row" class="c-team"><span class="sd">'+(i+1)+'</span><span class="nm" style="color:'+color+'">'+escapeHtml(t.name)+(eliminated?'<span class="pr-eliminated">ELIMINATED</span>':'')+'</span></th>'+
+    const status=getClinchedStandingStatus(standings,i,remainingWeeks);
+    return '<tr><th scope="row" class="c-team"><span class="sd">'+(i+1)+'</span><span class="nm" style="color:'+color+'">'+escapeHtml(t.name)+standingStatusTag(status)+'</span></th>'+
       '<td class="c-rec"><span class="w">'+(record[0]||0)+'</span><span class="dash">-</span><span class="l">'+(record[1]||0)+'</span>'+(record[2]?'<span class="dash">-</span><span>'+record[2]+'</span>':'')+'</td>'+
       '<td class="num">'+fmt(t.pf)+'</td><td class="num">'+fmt(t.pa)+'</td><td class="num">'+escapeHtml(t.allPlayRecord)+'</td>'+
       '<td><span class="pr-pr">'+(rank||"—")+'</span></td></tr>';
@@ -335,7 +353,7 @@ function renderStandings(week) {
  const playoffStart=num(state.league?.settings?.playoff_week_start)||15;
  const remainingWeeks=Math.max(0,playoffStart-week-1);
  const cutoffWins=teams[5]?.wins ?? Infinity;
- const row=(t,i)=>{const eliminated=i>=6 && t.wins+(2*remainingWeeks)<cutoffWins;return `<div class="league-team-row ${i===6?"playoff-divider":""}"><span class="team-rank">${String(i+1).padStart(2,"0")}</span><div class="league-team-identity"><strong>${teamName(t)}${eliminated?` <span class="eliminated-label">ELIMINATED</span>`:""}</strong></div><span class="league-team-record">${t.wins}-${t.losses}${t.ties?"-"+t.ties:""}</span></div>`;};
+ const row=(t,i)=>{const status=getClinchedStandingStatus(teams,i,remainingWeeks);return `<div class="league-team-row ${i===6?"playoff-divider":""}"><span class="team-rank">${String(i+1).padStart(2,"0")}</span><div class="league-team-identity"><strong>${teamName(t)}</strong>${standingStatusTag(status,true)}</div><span class="league-team-record">${t.wins}-${t.losses}${t.ties?"-"+t.ties:""}</span></div>`;};
  $("standings-list").innerHTML=teams.map(row).join("");
 }
 function renderLeagueStatus(week){
@@ -977,7 +995,7 @@ async function showPlayoffEdition(week,editions){
   const published=new Date(edition.publishedAt),dateLabel=Number.isNaN(published.getTime())?"":published.toLocaleDateString(undefined,{month:"short",day:"numeric",year:"numeric"});
   target.innerHTML='<div class="pp-meta"><span>'+Number(edition.simulations).toLocaleString()+' SIMULATIONS</span><span>DATA THROUGH WEEK '+edition.week+'</span><span>'+dateLabel.toUpperCase()+'</span></div>'+
    '<div class="pp-table-wrap"><table class="pp-table"><thead><tr><th>MANAGER</th><th>PLAYOFF ODDS</th><th>BYE WEEK ODDS</th><th>LAST PLACE ODDS</th><th>PROJECTED RECORD</th><th>PROJECTED PF</th><th>MOST LIKELY SEED</th></tr></thead><tbody>'+
-   results.map((r,i)=>'<tr class="'+(i===5?"pp-cutoff":"")+'"><td><span class="pp-manager-rank">'+String(i+1).padStart(2,"0")+'</span><strong>'+escapeHtml(r.manager)+'</strong>'+((r.firstPlaceClinched)?'<span class="pp-status-tag first">1ST PLACE CLINCHED</span>':(r.byeClinched)?'<span class="pp-status-tag bye">BYE CLINCHED</span>':(r.playoffsClinched)?'<span class="pp-status-tag clinched">PLAYOFFS CLINCHED</span>':(r.mathematicallyEliminated||r.eliminated)?'<span class="pp-status-tag eliminated">ELIMINATED</span>':'')+'</td><td><div class="pp-odds-cell"><strong>'+(r.eliminated?"0.0%":r.odds<0.1?"<0.1%":r.odds>=99.95&&!r.playoffsClinched?"99.9%":r.odds.toFixed(1)+"%")+'</strong><span class="pp-odds-track"><i style="width:'+Math.max(0,Math.min(100,r.odds))+'%"></i></span></div></td><td><div class="pp-odds-cell"><strong>'+(r.byeOdds>0&&r.byeOdds<0.1?"<0.1%":r.byeOdds>=99.95&&!r.byeClinched?"99.9%":r.byeOdds.toFixed(1)+"%")+'</strong><span class="pp-odds-track"><i style="width:'+Math.max(0,Math.min(100,r.byeOdds))+'%"></i></span></div></td><td><div class="pp-odds-cell"><strong>'+(r.lastPlaceOdds==null?"—":r.lastPlaceOdds>0&&r.lastPlaceOdds<0.1?"<0.1%":r.lastPlaceOdds.toFixed(1)+"%")+'</strong>'+(r.lastPlaceOdds==null?'':'<span class="pp-odds-track pp-last-place"><i style="width:'+Math.max(0,Math.min(100,r.lastPlaceOdds))+'%"></i></span>')+'</div></td><td class="pp-number">'+escapeHtml(r.record)+'</td><td class="pp-number">'+Number(r.pf).toFixed(1)+'</td><td><strong>#'+r.seed+'</strong><small class="pp-seed-note">'+Number(r.seedPct).toFixed(1)+'% of sims</small></td></tr>').join("")+
+   results.map((r,i)=>'<tr class="'+(i===5?"pp-cutoff":"")+'"><td><span class="pp-manager-rank">'+String(i+1).padStart(2,"0")+'</span><strong>'+escapeHtml(r.manager)+'</strong>'+((r.firstPlaceClinched)?'<span class="pp-status-tag first">#1 SEED</span>':(r.byeClinched)?'<span class="pp-status-tag bye">BYE WEEK</span>':(r.playoffsClinched)?'<span class="pp-status-tag clinched">PLAYOFFS</span>':(r.mathematicallyEliminated||r.eliminated)?'<span class="pp-status-tag eliminated">ELIMINATED</span>':'')+'</td><td><div class="pp-odds-cell"><strong>'+(r.eliminated?"0.0%":r.odds<0.1?"<0.1%":r.odds>=99.95&&!r.playoffsClinched?"99.9%":r.odds.toFixed(1)+"%")+'</strong><span class="pp-odds-track"><i style="width:'+Math.max(0,Math.min(100,r.odds))+'%"></i></span></div></td><td><div class="pp-odds-cell"><strong>'+(r.byeOdds>0&&r.byeOdds<0.1?"<0.1%":r.byeOdds>=99.95&&!r.byeClinched?"99.9%":r.byeOdds.toFixed(1)+"%")+'</strong><span class="pp-odds-track"><i style="width:'+Math.max(0,Math.min(100,r.byeOdds))+'%"></i></span></div></td><td><div class="pp-odds-cell"><strong>'+(r.lastPlaceOdds==null?"—":r.lastPlaceOdds>0&&r.lastPlaceOdds<0.1?"<0.1%":r.lastPlaceOdds.toFixed(1)+"%")+'</strong>'+(r.lastPlaceOdds==null?'':'<span class="pp-odds-track pp-last-place"><i style="width:'+Math.max(0,Math.min(100,r.lastPlaceOdds))+'%"></i></span>')+'</div></td><td class="pp-number">'+escapeHtml(r.record)+'</td><td class="pp-number">'+Number(r.pf).toFixed(1)+'</td><td><strong>#'+r.seed+'</strong><small class="pp-seed-note">'+Number(r.seedPct).toFixed(1)+'% of sims</small></td></tr>').join("")+
    '</tbody></table></div><p class="pp-explainer">Each saved edition runs 100,000 simulations of every remaining regular-season week, including a head-to-head result and a league-median result. Final standings are ordered by wins, then Points For. The top six qualify; the top two seeds receive a first-round bye. Future scoring is based on Sleeper projections with a 20-point standard deviation. Everyone sees the same published results until the next complete fantasy week is published.</p><p class="pp-footnote">This is an archived snapshot. It does not recalculate when you visit the page or when rosters and projections change. Earlier editions remain available in the edition selector.</p>';
  target.dataset.ready="yes";
  }catch(error){target.innerHTML='<div class="pp-error">The saved prediction edition could not be displayed: '+escapeHtml(error?.message||"Unknown error")+'</div>';target.dataset.ready="no";}
