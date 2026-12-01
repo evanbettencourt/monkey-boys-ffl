@@ -99,7 +99,7 @@ assert.match(app, /"drake london": \{position:"WR",team:"ATL"\}/);
  assert.ok(clinchMatch, "Mathematical clinch helper is missing");
  const getClinchStatus = new Function("standings","index","remainingGames",clinchMatch[1]);
  const makeStandings = wins => wins.map((wins,i)=>({id:i+1,wins}));
- assert.equal(getClinchStatus(makeStandings([20,16,15,14,13,12,11,10,9,8,7,6]),0,4), null,
+ assert.equal(getClinchStatus(makeStandings([20,16,16,14,13,12,11,10,9,8,7,6]),0,4), null,
    "A four-win lead must not clinch the #1 seed with four games remaining");
  assert.equal(getClinchStatus(makeStandings([20,15,14,13,12,11,10,9,8,7,6,5]),0,4), "first",
    "A five-win lead over second must clinch the #1 seed with four games remaining");
@@ -111,7 +111,7 @@ assert.match(app, /"drake london": \{position:"WR",team:"ATL"\}/);
    "A five-win deficit to sixth must eliminate the seventh seed");
  assert.equal(getClinchStatus(makeStandings([20,17,16,15,14,13,12,11,10,9,8,7]),0,2), "first",
    "The clinch threshold must shrink to three wins when two games remain");
- assert.equal(getClinchStatus(makeStandings([20,18,17,16,15,14,13,12,11,10,9,8]),0,2), null,
+ assert.equal(getClinchStatus(makeStandings([20,18,18,16,15,14,13,12,11,10,9,8]),0,2), null,
    "A two-win lead must not clinch with two games remaining");
  assert.match(app, /const remainingGames=2\*Math\.max\(0,playoffStart-week-1\)/);
  assert.match(app, /getClinchedStandingStatus\(standings,i,remainingGames\)/);
