@@ -2264,9 +2264,18 @@ function setupNavigation() {
   }));
   const initialTab = window.location.hash.replace(/^#/, "");
   const seasonRoute=initialTab.match(/^season-(\d{4})$/);
+  const isRulesSection=initialTab.startsWith("rules-");
   if(seasonRoute){activateTab("hall");openHallSeasonPage(Number(seasonRoute[1]),false);}
+  else if(isRulesSection){activateTab("rules");requestAnimationFrame(()=>document.getElementById(initialTab)?.scrollIntoView());}
   else activateTab(tabs.some(tab => tab.dataset.tab === initialTab) ? initialTab : "league");
-  window.addEventListener("popstate",()=>{const route=window.location.hash.replace(/^#/, "").match(/^season-(\d{4})$/);if(route)openHallSeasonPage(Number(route[1]),false);else if(window.location.hash==="#hall")activateTab("hall");});
+  window.addEventListener("popstate",()=>{
+    const route=window.location.hash.replace(/^#/, "").match(/^season-(\d{4})$/);
+    const hash=window.location.hash.replace(/^#/, "");
+    if(route){activateTab("hall");openHallSeasonPage(Number(route[1]),false);}
+    else if(hash.startsWith("rules-")){activateTab("rules");requestAnimationFrame(()=>document.getElementById(hash)?.scrollIntoView());}
+    else if(tabs.some(tab=>tab.dataset.tab===hash))activateTab(hash);
+    else if(!hash)activateTab("league");
+  });
 }
 setupNavigation();
 const ppMedianToggle=$("pp-include-median");
