@@ -42,4 +42,4 @@ assert.equal(fallbackWeek(12), 13, "Fallback should advance beyond the latest co
 const activeWeek = makeDefaultWeek({ nflState: { week: 12 } }, () => 17, Number);
 assert.equal(activeWeek(11), 12, "An in-progress week should remain selected");
 
-console.log(`Core regression checks passed: app.js parses; ${tabs.length} navigation tabs match ${panels.length} panels; Sleeper startup hooks are present.`);
+console.log(`Core regression checks passed: app.js parses; ${tabs.length} navigation tabs match ${panels.length} panels; Sleeper startup and current-week logic are present.`);
