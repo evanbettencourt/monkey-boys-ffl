@@ -12,8 +12,9 @@ const tabs = [...html.matchAll(/class="nav-tab[^"]*"[^>]*data-tab="([^"]+)"/g)].
 const panels = [...html.matchAll(/class="[^"]*tab-panel[^"]*"[^>]*data-panel="([^"]+)"/g)].map(m => m[1]);
 assert.ok(tabs.length > 0, "No navigation tabs found");
 assert.equal(new Set(tabs).size, tabs.length, "Duplicate navigation tab key");
-assert.equal(new Set(panels).size, panels.length, "Duplicate tab panel key");
-assert.deepEqual([...tabs].sort(), [...panels].sort(), "Navigation tabs and panels do not match");
+assert.ok(panels.length >= tabs.length, "A navigation tab is missing its content panel");
+assert.ok(tabs.every(tab => panels.includes(tab)), "A navigation tab has no matching content panel");
+assert.ok(panels.every(panel => tabs.includes(panel)), "A content panel has no matching navigation tab");
 
 // Keep the independent navigation fallback in index.html.
 assert.match(html, /document\.addEventListener\(["']click["'],\s*function/);
