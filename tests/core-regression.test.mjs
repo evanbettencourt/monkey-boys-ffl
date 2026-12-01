@@ -71,7 +71,7 @@ const week12ByManager = Object.fromEntries(parlayManagers.map((manager, i) => [m
 assert.equal(week12ByManager.Evan, "Chris Rodriguez Jr. anytime TD");
 assert.equal(week12ByManager.Tanz, "Stefon Diggs anytime TD");
 assert.equal(week12ByManager.Ben, "Josh Cameron O40.5 receiving yards");
-assert.deepEqual(week12ByManager.Brandon, ["Travis Etienne U42.5 rushing yards","Ashton Jeanty O80.5 rushing + receiving yards"]);
+assert.deepEqual(week12ByManager.Brandon, ["Ashton Jeanty O80.5 rushing + receiving yards"]);
 assert.equal(week12ByManager.Colby, "Ja'Marr Chase anytime TD");
 assert.equal(week12ByManager.Joey, "Commanders -6.5");
 assert.equal(week12ByManager.Marc, "Tommy DeVito U174.5 passing yards");
@@ -91,6 +91,8 @@ assert.match(app, /"chris rodriguez": \{position:"RB",team:"JAX"\}/);
 assert.match(app, /"tommy devito": \{position:"QB",team:"NE"\}/);
 assert.match(app, /"quinshon judkins": \{position:"RB",team:"CLE"\}/);
 assert.match(app, /"drake london": \{position:"WR",team:"ATL"\}/);
+assert.match(app, /"kenneth walker iii": "8151"/);
+assert.match(app, /"kenneth walker iii": \{position:"RB",team:"SEA"\}/);
 
 
  // Playoff status tags must use actual standings wins and a dynamic
