@@ -58,7 +58,8 @@ const week12ByManager = Object.fromEntries(parlayManagers.map((manager, i) => [m
 assert.equal(week12ByManager.Evan, "Chris Rodriguez Jr. anytime TD");
 assert.equal(week12ByManager.Tanz, "Stefon Diggs anytime TD");
 assert.equal(week12ByManager.Ben, "Josh Cameron O40.5 receiving yards");
-assert.deepEqual(week12ByManager.Brandon, ["Travis Etienne U42.5 rushing yards","Ashton Jeanty O80.5 rushing + receiving yards"]);
+assert.equal(week12ByManager.Brandon, "Ashton Jeanty O80.5 rushing + receiving yards");
+assert.ok(!JSON.stringify(week12).includes("Travis Etienne"), "Travis Etienne pick should not be included in Week 12");
 assert.equal(week12ByManager.Colby, "Ja'Marr Chase anytime TD");
 assert.equal(week12ByManager.Joey, "Commanders -6.5");
 assert.equal(week12ByManager.Marc, "Tommy DeVito U174.5 passing yards");
@@ -71,9 +72,10 @@ const placerMatch = app.match(/const PARLAY_PLACERS=(\[[\s\S]*?\]);/);
 assert.ok(placerMatch, "Parlay placer data is missing");
 const parlayPlacers = new Function("return " + placerMatch[1])();
 assert.equal(parlayPlacers[11], "Ders", "Ders placed the Week 12 parlay");
-for (const [name,id] of [["chris rodriguez","10219"],["tommy devito","11292"],["quinshon judkins","12512"],["drake london","8112"]]) {
+for (const [name,id] of [["kenneth walker","8151"],["chris rodriguez","10219"],["tommy devito","11292"],["quinshon judkins","12512"],["drake london","8112"]]) {
   assert.match(app, new RegExp('"' + name + '": "' + id + '"'), name + " should use the verified Sleeper player ID");
 }
+assert.match(app, /"kenneth walker": \{position:"RB",team:"KC"\}/);
 assert.match(app, /"chris rodriguez": \{position:"RB",team:"JAX"\}/);
 assert.match(app, /"tommy devito": \{position:"QB",team:"NE"\}/);
 assert.match(app, /"quinshon judkins": \{position:"RB",team:"CLE"\}/);
