@@ -48,7 +48,7 @@ assert.equal(activeWeek(11), 12, "An in-progress week should remain selected");
 // Hall of Fame playoff appearance rate uses only completed seasons and sorts by percentage.
 const playoffRateMatch = app.match(/function hallPlayoffAppearanceRate\(stat,currentSeason\)\{([\s\S]*?)\n\}/);
 assert.ok(playoffRateMatch, "Hall of Fame playoff appearance rate helper is missing");
-const makePlayoffRate = new Function("state", \`return function (stat,currentSeason) { \${playoffRateMatch[1]} }\`);
+const makePlayoffRate = new Function("state", "return function (stat,currentSeason) { " + playoffRateMatch[1] + " }");
 const playoffRate = makePlayoffRate({ league: { season: 2026 } });
 const evanSeasons = new Set([2017,2018,2019,2020,2021,2022,2023,2024,2025,2026]);
 const evanPlayoffs = new Set([2017,2018,2019,2020,2021,2022,2023]);
