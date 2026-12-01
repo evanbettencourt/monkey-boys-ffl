@@ -111,7 +111,7 @@ assert.match(app, /"drake london": \{position:"WR",team:"ATL"\}/);
    "A five-win deficit to sixth must eliminate the seventh seed");
  assert.equal(getClinchStatus(makeStandings([20,17,16,15,14,13,12,11,10,9,8,7]),0,2), "first",
    "The clinch threshold must shrink to three wins when two games remain");
- assert.equal(getClinchStatus(makeStandings([20,18,18,18,18,18,18,17,17,17,17,17]),0,2), "playoffs",
+ assert.equal(getClinchStatus(makeStandings([20,18,18,18,18,18,17,16,16,16,16,16]),0,2), "playoffs",
    "A two-win lead must not clinch #1 with two games remaining, even when the playoff berth is clinched");
  assert.match(app, /const remainingGames=2\*Math\.max\(0,playoffStart-week-1\)/);
  assert.match(app, /getClinchedStandingStatus\(standings,i,remainingGames\)/);
