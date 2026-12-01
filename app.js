@@ -483,16 +483,18 @@ async function init() {
       .filter(week => !Array.isArray(savedWeeks[String(week)]) ||
         week === cachedLatest ||
         week === activeDataWeek);
-    // Keep requests in small batches so a refresh remains gentle on Sleeper.
-    for (let start = 0; start < weeksToRefresh.length; start += 4) {
-      const batch = weeksToRefresh.slice(start, start + 4);
-      const results = await Promise.all(batch.map(async week => {
+    // Load all missing/current matchup weeks together. Cloudflare edge caching
+    // absorbs repeat traffic, so parallel requests shorten first-visit startup
+    // without making every visitor hit Sleeper directly.
+    if (weeksToRefresh.length) {
+      const requestedWeeks = weeksToRefresh;
+      const results = await Promise.all(requestedWeeks.map(async week => {
         try {
-          const data = await fetchJson("/league/" + LEAGUE_ID + "/matchups/" + week, { attempts: 2, timeoutMs: 9000 });
+          const data = await fetchJson("/league/" + LEAGUE_ID + "/matchups/" + week, { attempts: 1, timeoutMs: 8000 });
           if (!Array.isArray(data)) throw new Error("Invalid matchup data for week " + week);
           return { week, data, source: "live" };
         } catch (error) {
-          console.warn("Week " + week + " failed after retries", error);
+          console.warn("Week " + week + " failed", error);
           const saved = readStartupCache().weeks || savedWeeks;
           return Array.isArray(saved[String(week)]) ? { week, data: saved[String(week)], source: "cache" } : { week, data: [], source: "missing" };
         }
@@ -501,8 +503,8 @@ async function init() {
       const mergedWeeks = { ...(readStartupCache().weeks || {}) };
       results.forEach(item => { if (item.source === "live") mergedWeeks[String(item.week)] = item.data; });
       writeStartupCache({ weeks: mergedWeeks });
-      state.failedWeeks = [...new Set([...state.failedWeeks.filter(week => !batch.includes(week)), ...results.filter(item => item.source === "missing").map(item => item.week)])].sort((a,b)=>a-b);
-      state.recoveredWeeks = [...new Set([...state.recoveredWeeks.filter(week => !batch.includes(week)), ...results.filter(item => item.source === "cache").map(item => item.week)])].sort((a,b)=>a-b);
+      state.failedWeeks = [...new Set([...state.failedWeeks.filter(week => !requestedWeeks.includes(week)), ...results.filter(item => item.source === "missing").map(item => item.week)])].sort((a,b)=>a-b);
+      state.recoveredWeeks = [...new Set([...state.recoveredWeeks.filter(week => !requestedWeeks.includes(week)), ...results.filter(item => item.source === "cache").map(item => item.week)])].sort((a,b)=>a-b);
 
       const completed = Array.from({ length: maxWeek }, (_, index) => index + 1)
         .filter(week => (state.weeks[week] || []).filter(match => num(match.points) > 0).length >= state.teams.size);
@@ -517,7 +519,6 @@ async function init() {
         renderPowerRankings(state.selectedRankingWeek ?? rankingWeek);
       }
       renderSchedule();
-      // Keep Schedule Comparison in sync as each batch of weekly matchup data arrives.
       renderScheduleComparison();
       $("updated-at").textContent = state.usingCachedCore || state.recoveredWeeks.length ? "SLEEPER API · SAVED DATA USED WHERE NEEDED" : "SLEEPER API · PUBLIC LEAGUE DATA";
       updateStartupStatus();
