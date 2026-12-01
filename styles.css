@@ -3385,3 +3385,31 @@ body:has(.pr-page:not([hidden])) footer{width:min(100%,1180px);margin:0 auto;pad
 
 /* Mathematical status labels in the playoff predictor. */
 .pp-status-tag{display:inline-block;margin:4px 0 0 7px;padding:3px 6px;border:1px solid;border-radius:4px;font:800 8px/1 "DM Sans",Arial,sans-serif;letter-spacing:.1em;vertical-align:middle;white-space:nowrap}.pp-status-tag.eliminated{border-color:#ff4f91;color:#ff9fc2}.pp-status-tag.clinched{border-color:#50c99a;color:#7de0b4}.pp-status-tag.bye{border-color:#55dff3;color:#8cecff}.pp-status-tag.first{border-color:#e8b83d;color:#f4d47b}
+
+
+/* Clinched standings labels shared across League, Power Rankings and Playoff Picture. */
+.standing-status-tag,.pr-status-tag{
+ display:inline-block;width:max-content;max-width:100%;padding:3px 6px;border:1px solid;border-radius:4px;
+ font:800 8px/1.1 "DM Sans",Arial,sans-serif;letter-spacing:.1em;white-space:nowrap;vertical-align:middle
+}
+.standing-status-tag{margin-top:3px}
+.pr-status-tag{margin:5px 0 0}
+.standing-status-tag.first,.pr-status-tag.first{border-color:#e8b83d;color:#f4d47b}
+.standing-status-tag.bye,.pr-status-tag.bye{border-color:#aeb8c7;color:#d0d6df}
+.standing-status-tag.playoffs,.pr-status-tag.playoffs{border-color:#50c99a;color:#7de0b4}
+.standing-status-tag.eliminated,.pr-status-tag.eliminated{border-color:#ff4f91;color:#ff9fc2}
+
+/* Keep Power Rankings status labels on their own line, never beside the record. */
+.pr-standings .c-team .nm{display:inline-flex;flex-direction:column;align-items:flex-start;gap:5px;min-width:0;white-space:normal;line-height:1.25}
+.pr-standings .c-team .pr-status-tag{display:block;margin:0}
+@media(max-width:600px){
+ .pr-standings .c-team{min-width:112px}
+ .pr-standings .c-team .nm{white-space:normal;overflow-wrap:anywhere}
+ .pr-standings .c-team .pr-status-tag{font-size:7px;padding:3px 4px}
+ .league-team-identity{gap:5px}
+ .league-team-identity strong{white-space:normal;overflow:visible;text-overflow:clip}
+ .standing-status-tag{font-size:7px;padding:3px 5px}
+}
+
+/* The bye status is silver; the first seed remains gold and playoff qualification green. */
+.pp-status-tag.bye{border-color:#aeb8c7;color:#d0d6df}
