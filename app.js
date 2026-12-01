@@ -83,16 +83,18 @@ function buildTeams() {
     });
   }
 }
-function getClinchedStandingStatus(standings,index,remainingWeeks){
+function getClinchedStandingStatus(standings,index,remainingGames){
  const team=standings[index];if(!team)return null;
- const possibleWins=team.wins+(2*Math.max(0,remainingWeeks));
- const rivals=standings.filter((other,i)=>i!==index);
- const teamsAbleToReachCurrentWins=rivals.filter(other=>other.wins+(2*Math.max(0,remainingWeeks))>=team.wins).length;
- if(teamsAbleToReachCurrentWins===0)return "first";
- if(teamsAbleToReachCurrentWins<=1)return "bye";
- if(teamsAbleToReachCurrentWins<=5)return "playoffs";
- const cutoffWins=standings[5]?.wins??Infinity;
- if(index>=6&&possibleWins<cutoffWins)return "eliminated";
+ // Each remaining regular-season week awards two standings results:
+ // one head-to-head result and one league-median result. A lead must be
+ // greater than the maximum number of wins a rival can still earn.
+ const clinchThreshold=Math.max(0,Number(remainingGames)||0)+1;
+ const secondSeed=standings[1],thirdSeed=standings[2];
+ const sixthSeed=standings[5],seventhSeed=standings[6];
+ if(index===0&&secondSeed&&team.wins-secondSeed.wins>=clinchThreshold)return "first";
+ if(index<2&&thirdSeed&&team.wins-thirdSeed.wins>=clinchThreshold)return "bye";
+ if(index<6&&seventhSeed&&team.wins-seventhSeed.wins>=clinchThreshold)return "playoffs";
+ if(index>=6&&sixthSeed&&sixthSeed.wins-team.wins>=clinchThreshold)return "eliminated";
  return null;
 }
 function standingStatusTag(status,league=false){
@@ -310,11 +312,11 @@ function renderPowerRankings(week) {
   }).join(""):'<div class="pr-empty">No completed scoring data for this week.</div>';
   const standings=[...stats].sort((a,b)=>b.wins-a.wins||b.pf-a.pf),editorialRanks=new Map((edition?.rankings||[]).map((r,i)=>[r.manager,i+1]));
   const playoffStart=num(state.league?.settings?.playoff_week_start)||15;
-  const remainingWeeks=Math.max(0,playoffStart-week-1);
+  const remainingGames=2*Math.max(0,playoffStart-week-1);
   const cutoffWins=standings[5]?.wins??Infinity;
   const standingRows=standings.map((t,i)=>{
     const color=colorFor(t),rank=editorialRanks.get(t.name),record=t.record.split("-");
-    const status=getClinchedStandingStatus(standings,i,remainingWeeks);
+    const status=getClinchedStandingStatus(standings,i,remainingGames);
     return '<tr><th scope="row" class="c-team"><span class="sd">'+(i+1)+'</span><span class="nm" style="color:'+color+'">'+escapeHtml(t.name)+standingStatusTag(status)+'</span></th>'+
       '<td class="c-rec"><span class="w">'+(record[0]||0)+'</span><span class="dash">-</span><span class="l">'+(record[1]||0)+'</span>'+(record[2]?'<span class="dash">-</span><span>'+record[2]+'</span>':'')+'</td>'+
       '<td class="num">'+fmt(t.pf)+'</td><td class="num">'+fmt(t.pa)+'</td><td class="num">'+escapeHtml(t.allPlayRecord)+'</td>'+
@@ -351,9 +353,9 @@ function renderStandings(week) {
  teams.sort((x,y)=>y.wins-x.wins||y.pf-x.pf);
  const colors=["#ff4d91","#26b9d5","#9a68ff","#e8b83d","#50c99a","#f0784f","#b5a0ff","#5dc4ee","#e47eb4","#a7d86c","#f1a34c","#8d9cf5"];
  const playoffStart=num(state.league?.settings?.playoff_week_start)||15;
- const remainingWeeks=Math.max(0,playoffStart-week-1);
+ const remainingGames=2*Math.max(0,playoffStart-week-1);
  const cutoffWins=teams[5]?.wins ?? Infinity;
- const row=(t,i)=>{const status=getClinchedStandingStatus(teams,i,remainingWeeks);return `<div class="league-team-row ${i===6?"playoff-divider":""}"><span class="team-rank">${String(i+1).padStart(2,"0")}</span><div class="league-team-identity"><strong>${teamName(t)}</strong>${standingStatusTag(status,true)}</div><span class="league-team-record">${t.wins}-${t.losses}${t.ties?"-"+t.ties:""}</span></div>`;};
+ const row=(t,i)=>{const status=getClinchedStandingStatus(teams,i,remainingGames);return `<div class="league-team-row ${i===6?"playoff-divider":""}"><span class="team-rank">${String(i+1).padStart(2,"0")}</span><div class="league-team-identity"><strong>${teamName(t)}</strong>${standingStatusTag(status,true)}</div><span class="league-team-record">${t.wins}-${t.losses}${t.ties?"-"+t.ties:""}</span></div>`;};
  $("standings-list").innerHTML=teams.map(row).join("");
 }
 function renderLeagueStatus(week){
