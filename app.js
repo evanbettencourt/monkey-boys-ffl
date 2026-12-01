@@ -21,6 +21,23 @@ function getWeeksToLoad() {
   const playoffStart = num(state.league?.settings?.playoff_week_start) || 15;
   return Math.max(1, Math.min(18, playoffStart + 2));
 }
+function getLatestCompletedWeek() {
+  const teamCount = state.teams?.size || 12;
+  let latest = 0;
+  for (let week = 1; week <= getWeeksToLoad(); week++) {
+    const completedTeams = (state.weeks[week] || []).filter(match => num(match.points) > 0).length;
+    if (completedTeams >= teamCount) latest = week;
+  }
+  return latest;
+}
+// Sleeper's NFL state supplies the active league week. Its week number follows
+// the Tuesday 12:00 a.m. Eastern rollover; completed scores are only a fallback
+// for first paint when that state request has not returned yet.
+function getDefaultLeagueWeek(latestCompletedWeek = getLatestCompletedWeek()) {
+  const sleeperWeek = num(state.nflState?.week);
+  const fallbackWeek = Math.max(1, latestCompletedWeek + 1);
+  return Math.max(1, Math.min(getWeeksToLoad(), sleeperWeek || fallbackWeek));
+}
 async function fetchJson(path, options = {}) {
   const attempts = Math.max(1, Number(options.attempts) || 3);
   const timeoutMs = Math.max(1000, Number(options.timeoutMs) || 12000);
@@ -391,6 +408,9 @@ async function init() {
       state.nflState = value;
       state.currentWeek = Math.max(1, Math.min(14, num(value?.week) || state.currentWeek || 1));
       state.matchupWeek = state.currentWeek;
+      if (state.teams?.size && !state.weekManuallySelected) {
+        renderWeek(getDefaultLeagueWeek());
+      }
       return value;
     })
     .catch(() => { state.nflState = null; return null; });
@@ -448,12 +468,12 @@ async function init() {
 
     const cachedCompleted = Array.from({ length: maxWeek }, (_, index) => index + 1)
       .filter(week => (state.weeks[week] || []).filter(match => num(match.points) > 0).length >= state.teams.size);
-    const cachedLatest = cachedCompleted.length ? Math.max(...cachedCompleted) : 1;
-    state.currentWeek = Math.max(1, Math.min(14, num(state.nflState?.week) || cachedLatest));
+    const cachedLatest = cachedCompleted.length ? Math.max(...cachedCompleted) : 0;
+    state.currentWeek = Math.max(1, Math.min(14, num(state.nflState?.week) || cachedLatest + 1));
     state.matchupWeek = state.currentWeek;
     // Allow the independent NFL-state request to update currentWeek when it arrives.
     nflStatePromise.then(() => renderScheduleComparison());
-    const initialWeek = cachedLatest;
+    const initialWeek = getDefaultLeagueWeek(cachedLatest);
     const savedRankingWeek = readSavedRankingEdition();
     const rankingWeek = savedRankingWeek === 0 || (savedRankingWeek && EDITORIAL_EDITIONS[savedRankingWeek]) ? savedRankingWeek : getDefaultRankingEdition();
     const select = $("week-select");
@@ -508,11 +528,10 @@ async function init() {
 
       const completed = Array.from({ length: maxWeek }, (_, index) => index + 1)
         .filter(week => (state.weeks[week] || []).filter(match => num(match.points) > 0).length >= state.teams.size);
-      const latestCompletedWeek = completed.length ? Math.max(...completed) : 1;
-      if (!state.weekManuallySelected && state.selectedWeek !== latestCompletedWeek) {
-        const nextSelect = $("week-select");
-        nextSelect.innerHTML = Array.from({ length: maxWeek }, (_, index) => `<option value="${index + 1}">WEEK ${index + 1}</option>`).join("");
-        renderWeek(latestCompletedWeek);
+      const latestCompletedWeek = completed.length ? Math.max(...completed) : 0;
+      const defaultLeagueWeek = getDefaultLeagueWeek(latestCompletedWeek);
+      if (!state.weekManuallySelected && state.selectedWeek !== defaultLeagueWeek) {
+        renderWeek(defaultLeagueWeek);
         renderPowerRankings(state.selectedRankingWeek ?? rankingWeek);
       } else {
         renderWeek(state.selectedWeek || initialWeek);
