@@ -92,4 +92,29 @@ assert.match(app, /"tommy devito": \{position:"QB",team:"NE"\}/);
 assert.match(app, /"quinshon judkins": \{position:"RB",team:"CLE"\}/);
 assert.match(app, /"drake london": \{position:"WR",team:"ATL"\}/);
 
+
+ // Playoff status tags must use actual standings wins and a dynamic
+ // remaining-games threshold (one head-to-head plus one median result/week).
+ const clinchMatch = app.match(/function getClinchedStandingStatus\\(standings,index,remainingGames\\)\\{([\\s\\S]*?)\\n\\}/);
+ assert.ok(clinchMatch, "Mathematical clinch helper is missing");
+ const getClinchStatus = new Function("standings","index","remainingGames",clinchMatch[1]);
+ const makeStandings = wins => wins.map((wins,i)=>({id:i+1,wins}));
+ assert.equal(getClinchStatus(makeStandings([20,16,15,14,13,12,11,10,9,8,7,6]),0,4), null,
+   "A four-win lead must not clinch the #1 seed with four games remaining");
+ assert.equal(getClinchStatus(makeStandings([20,15,14,13,12,11,10,9,8,7,6,5]),0,4), "first",
+   "A five-win lead over second must clinch the #1 seed with four games remaining");
+ assert.equal(getClinchStatus(makeStandings([20,19,14,13,12,11,10,9,8,7,6,5]),1,4), "bye",
+   "A five-win lead over third must clinch the bye for the second seed");
+ assert.equal(getClinchStatus(makeStandings([20,19,18,17,16,15,10,9,8,7,6,5]),5,4), "playoffs",
+   "A five-win lead over seventh must clinch a playoff berth for the sixth seed");
+ assert.equal(getClinchStatus(makeStandings([20,19,18,17,16,15,10,9,8,7,6,5]),6,4), "eliminated",
+   "A five-win deficit to sixth must eliminate the seventh seed");
+ assert.equal(getClinchStatus(makeStandings([20,17,16,15,14,13,12,11,10,9,8,7]),0,2), "first",
+   "The clinch threshold must shrink to three wins when two games remain");
+ assert.equal(getClinchStatus(makeStandings([20,18,17,16,15,14,13,12,11,10,9,8]),0,2), null,
+   "A two-win lead must not clinch with two games remaining");
+ assert.match(app, /const remainingGames=2\\*Math\\.max\\(0,playoffStart-week-1\\)/);
+ assert.match(app, /getClinchedStandingStatus\\(standings,i,remainingGames\\)/);
+ assert.match(app, /getClinchedStandingStatus\\(teams,i,remainingGames\\)/);
+
 console.log(`Core regression checks passed: app.js parses; ${tabs.length} navigation tabs match ${panels.length} panels; Sleeper startup and current-week logic are present.`);
