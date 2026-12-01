@@ -23,20 +23,21 @@ function getWeeksToLoad() {
 }
 function getLatestCompletedWeek() {
   const teamCount = state.teams?.size || 12;
+  // Sleeper's active NFL week is not complete, even if every team already has
+  // a live score. Only weeks before it can count toward finalized standings.
+  const activeWeek = Math.max(1, num(state.nflState?.week) || num(state.currentWeek) || 1);
+  const lastEligibleWeek = Math.min(getWeeksToLoad(), activeWeek - 1);
   let latest = 0;
-  for (let week = 1; week <= getWeeksToLoad(); week++) {
+  for (let week = 1; week <= lastEligibleWeek; week++) {
     const completedTeams = (state.weeks[week] || []).filter(match => num(match.points) > 0).length;
     if (completedTeams >= teamCount) latest = week;
   }
   return latest;
 }
-// Sleeper's NFL state supplies the active league week. Its week number follows
-// the Tuesday 12:00 a.m. Eastern rollover; completed scores are only a fallback
-// for first paint when that state request has not returned yet.
+// The League page is a historical standings view: default to the latest fully
+// completed week, never the active NFL week.
 function getDefaultLeagueWeek(latestCompletedWeek = getLatestCompletedWeek()) {
-  const sleeperWeek = num(state.nflState?.week);
-  const fallbackWeek = Math.max(1, latestCompletedWeek + 1);
-  return Math.max(1, Math.min(getWeeksToLoad(), sleeperWeek || fallbackWeek));
+  return Math.max(1, latestCompletedWeek);
 }
 async function fetchJson(path, options = {}) {
   const attempts = Math.max(1, Number(options.attempts) || 3);
@@ -341,6 +342,12 @@ function renderScoreboard(week) {
     </div>`).join("");
 }
 function renderStandings(week) {
+ const latestCompletedWeek=getLatestCompletedWeek();
+ const target=$("standings-list");
+ if(week>latestCompletedWeek||week<1){
+  if(target)target.innerHTML='<div class="empty-note">Standings are available through Week '+latestCompletedWeek+'. Week '+week+' is not complete yet.</div>';
+  return;
+ }
  const teams=[...state.teams.values()].map(t=>({...t,wins:0,losses:0,ties:0,pf:0,pa:0}));
  const map=new Map(teams.map(t=>[t.id,t]));
  for(let w=1;w<=week;w++){
@@ -359,15 +366,16 @@ function renderStandings(week) {
  $("standings-list").innerHTML=teams.map(row).join("");
 }
 function renderLeagueStatus(week){
- const max=getWeeksToLoad(),label=$("current-week-label"),phase=$("league-phase"),buttons=$("league-week-buttons");
- if(label)label.textContent="WEEK "+week;
+ const latestCompletedWeek=getLatestCompletedWeek(),max=getWeeksToLoad(),label=$("current-week-label"),phase=$("league-phase"),buttons=$("league-week-buttons");
+ if(label)label.textContent=week<=latestCompletedWeek?"WEEK "+week:"WEEK "+week+" · INCOMPLETE";
  const leagueStatus=state.league?.status;
  const playoffStart=num(state.league?.settings?.playoff_week_start)||15;
- const phaseIndex=leagueStatus==="pre_draft"?0:leagueStatus==="drafting"?1:(week>=playoffStart||leagueStatus==="complete")?3:2;
+ const activeWeek=Math.max(1,num(state.currentWeek)||latestCompletedWeek+1);
+ const phaseIndex=leagueStatus==="pre_draft"?0:leagueStatus==="drafting"?1:(activeWeek>=playoffStart||leagueStatus==="complete")?3:2;
  const phaseNames=["PRE-DRAFT","DRAFT","REGULAR SEASON","PLAYOFFS"];
  if(phase)phase.textContent=phaseNames[phaseIndex];
  document.querySelectorAll(".phase-track span").forEach((bar,i)=>bar.classList.toggle("phase-done",i<=phaseIndex));
- if(buttons){buttons.innerHTML=Array.from({length:max},(_,i)=>i+1).map(w=>'<button type="button" class="week-chip '+(w===week?'active':'')+'" data-week="'+w+'">'+w+'</button>').join("");buttons.querySelectorAll("button").forEach(btn=>btn.addEventListener("click",()=>{state.weekManuallySelected=true;renderWeek(Number(btn.dataset.week));}));}
+ if(buttons){buttons.innerHTML=Array.from({length:Math.min(max,latestCompletedWeek)},(_,i)=>i+1).map(w=>'<button type="button" class="week-chip '+(w===week?'active':'')+'" data-week="'+w+'">'+w+'</button>').join("");buttons.querySelectorAll("button").forEach(btn=>btn.addEventListener("click",()=>{state.weekManuallySelected=true;renderWeek(Number(btn.dataset.week));}));}
 }
 function renderStats(week, rankings) {
   // Legacy dashboard statistic cards are not part of the current page layout.
@@ -398,7 +406,8 @@ function renderWeek(week) {
   renderScoreboard(week);
   renderStandings(week);
   renderLeagueStatus(week);
-  const statusParts = ["CONNECTED · " + state.teams.size + " TEAMS", "DATA THROUGH WEEK " + week];
+  const latestCompletedWeek=getLatestCompletedWeek();
+  const statusParts = ["CONNECTED · " + state.teams.size + " TEAMS", week<=latestCompletedWeek?"DATA THROUGH WEEK "+week:"STANDINGS THROUGH WEEK "+latestCompletedWeek];
   if (state.usingCachedCore) statusParts.push("SAVED LEAGUE DETAILS IN USE");
   if (state.recoveredWeeks.length) statusParts.push("SAVED WEEK DATA: " + state.recoveredWeeks.join(", "));
   if (state.failedWeeks.length) statusParts.push("WEEKS UNAVAILABLE: " + state.failedWeeks.join(", "));
