@@ -58,7 +58,8 @@ const week12ByManager = Object.fromEntries(parlayManagers.map((manager, i) => [m
 assert.equal(week12ByManager.Evan, "Chris Rodriguez Jr. anytime TD");
 assert.equal(week12ByManager.Tanz, "Stefon Diggs anytime TD");
 assert.equal(week12ByManager.Ben, "Josh Cameron O40.5 receiving yards");
-assert.deepEqual(week12ByManager.Brandon, ["Travis Etienne U42.5 rushing yards","Ashton Jeanty O80.5 rushing + receiving yards"]);
+assert.equal(week12ByManager.Brandon, "Ashton Jeanty O80.5 rushing + receiving yards");
+assert.ok(!JSON.stringify(week12).includes("Travis Etienne"), "Travis Etienne pick should not be included in Week 12");
 assert.equal(week12ByManager.Colby, "Ja'Marr Chase anytime TD");
 assert.equal(week12ByManager.Joey, "Commanders -6.5");
 assert.equal(week12ByManager.Marc, "Tommy DeVito U174.5 passing yards");
