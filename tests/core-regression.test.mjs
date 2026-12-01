@@ -95,7 +95,7 @@ assert.match(app, /"drake london": \{position:"WR",team:"ATL"\}/);
 
  // Playoff status tags must use actual standings wins and a dynamic
  // remaining-games threshold (one head-to-head plus one median result/week).
- const clinchMatch = app.match(/function getClinchedStandingStatus\\(standings,index,remainingGames\\)\\{([\\s\\S]*?)\\n\\}/);
+ const clinchMatch = app.match(/function getClinchedStandingStatus\(standings,index,remainingGames\)\{([\s\S]*?)\n\}/);
  assert.ok(clinchMatch, "Mathematical clinch helper is missing");
  const getClinchStatus = new Function("standings","index","remainingGames",clinchMatch[1]);
  const makeStandings = wins => wins.map((wins,i)=>({id:i+1,wins}));
@@ -113,8 +113,8 @@ assert.match(app, /"drake london": \{position:"WR",team:"ATL"\}/);
    "The clinch threshold must shrink to three wins when two games remain");
  assert.equal(getClinchStatus(makeStandings([20,18,17,16,15,14,13,12,11,10,9,8]),0,2), null,
    "A two-win lead must not clinch with two games remaining");
- assert.match(app, /const remainingGames=2\\*Math\\.max\\(0,playoffStart-week-1\\)/);
- assert.match(app, /getClinchedStandingStatus\\(standings,i,remainingGames\\)/);
- assert.match(app, /getClinchedStandingStatus\\(teams,i,remainingGames\\)/);
+ assert.match(app, /const remainingGames=2\*Math\.max\(0,playoffStart-week-1\)/);
+ assert.match(app, /getClinchedStandingStatus\(standings,i,remainingGames\)/);
+ assert.match(app, /getClinchedStandingStatus\(teams,i,remainingGames\)/);
 
 console.log(`Core regression checks passed: app.js parses; ${tabs.length} navigation tabs match ${panels.length} panels; Sleeper startup and current-week logic are present.`);
