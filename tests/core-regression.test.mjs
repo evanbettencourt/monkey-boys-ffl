@@ -150,3 +150,8 @@ assert.match(app, /orderedResults\.map\(\(r,i\)=>/);
 
 
 console.log(`Core regression checks passed: app.js parses; ${tabs.length} navigation tabs match ${panels.length} panels; Sleeper startup and current-week logic are present.`);
+
+ // Previously published power-ranking editions must bypass the reveal gate.
+ assert.match(app, /isHistoricalEdition=hasEdition&&week<latestPublishedWeek/);
+ assert.match(app, /reveal\.hidden=!hasEdition\|\|isHistoricalEdition/);
+ assert.match(app, /if\(isHistoricalEdition\)[\s\S]*?stage\.classList\.add\("revealed"\)/);
