@@ -2018,7 +2018,7 @@ function parlayPlayerEntry(players, fullName){
    const name=normalizeParlayPlayerName(p.full_name||[p.first_name,p.last_name].filter(Boolean).join(" "));
    if(!name)continue;
    if(!candidatesByName.has(name))candidatesByName.set(name,[]);
-   candidatesByName.get(name).push([String(p.player_id||id),p]);
+   candidatesByName.get(name).push([String(id),p]);
   }
   for(const [name,candidates] of candidatesByName){
    const overrideId=PARLAY_PLAYER_ID_OVERRIDES[name];
