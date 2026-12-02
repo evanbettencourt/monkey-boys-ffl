@@ -20,7 +20,7 @@ export async function onRequestGet() {
       const fullName = player.full_name || [player.first_name, player.last_name].filter(Boolean).join(" ");
       if (!fullName) continue;
       players[id] = {
-        player_id: String(player.player_id || id),
+        // The Sleeper directory object key is the canonical player ID.\n        // Do not replace it with a possibly stale/mismatched row.player_id.\n        player_id: String(id),
         full_name: fullName,
         first_name: player.first_name || "",
         last_name: player.last_name || "",
