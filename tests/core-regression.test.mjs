@@ -155,3 +155,6 @@ console.log(`Core regression checks passed: app.js parses; ${tabs.length} naviga
  assert.match(app, /isHistoricalEdition=hasEdition&&week<latestPublishedWeek/);
  assert.match(app, /reveal\.hidden=!hasEdition\|\|isHistoricalEdition/);
  assert.match(app, /if\(isHistoricalEdition\)[\s\S]*?stage\.classList\.add\("revealed"\)/);
+
+ // Re-entering the latest edition must restore the reveal control after a prior reveal.
+ assert.match(revealScript, /button\.style\.display="";button\.disabled=false;button\.hidden=false/);
