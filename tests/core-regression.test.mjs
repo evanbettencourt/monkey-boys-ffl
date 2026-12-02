@@ -3,6 +3,7 @@ import { readFile } from "node:fs/promises";
 
 const html = await readFile("index.html", "utf8");
 const app = await readFile("app.js", "utf8");
+const sleeperPlayersApi = await readFile("functions/api/sleeper-players.js", "utf8");
 
 // Catch parse-time failures before any browser code can execute.
 new Function(app);
@@ -92,6 +93,25 @@ assert.match(app, /"tommy devito": \{position:"QB",team:"NE"\}/);
 assert.match(app, /"quinshon judkins": \{position:"RB",team:"CLE"\}/);
 assert.match(app, /"drake london": \{position:"WR",team:"ATL"\}/);
 assert.match(app, /"kenneth walker iii": "8151"/);
+
+ 
+// Sleeper's player-directory map key is canonical even if a nested player_id
+// field is stale or points at a duplicate. Reproduce the ID mismatch that kept
+// Kenneth Walker's settled parlay picks in PENDING.
+assert.match(app, /candidatesByName\\.get\\(name\\)\\.push\\(\\[String\\(id\\),p\\]\\)/);
+assert.match(sleeperPlayersApi, /player_id: String\\(id\\)/);
+const resolverMatch = app.match(/function parlayPlayerEntry\\(players, fullName\\)\\{([\\s\\S]*?)\\n\\}/);
+const normalizeNameMatch = app.match(/function normalizeParlayPlayerName\\(value\\)\\{([\\s\\S]*?)\\n\\}/);
+const overrideMatch = app.match(/const PARLAY_PLAYER_ID_OVERRIDES = (\\{[^;]+\\});/);
+const profileMatch = app.match(/const PARLAY_PLAYER_PROFILES = (\\{[^;]+\\});/);
+assert.ok(resolverMatch && normalizeNameMatch && overrideMatch && profileMatch, "Parlay player resolver fixtures are missing");
+const resolver = new Function("PARLAY_PLAYER_ID_OVERRIDES","PARLAY_PLAYER_PROFILES","normalizeParlayPlayerName","PARLAY_PLAYER_INDEX",
+  resolverMatch[0] + "\\nreturn parlayPlayerEntry;");
+const normalizeName = new Function("value", normalizeNameMatch[1]);
+const resolvePlayer = resolver(new Function("return "+overrideMatch[1])(),new Function("return "+profileMatch[1])(),normalizeName,new WeakMap());
+const kennethDirectory = {"8151": {player_id:"4634",full_name:"Kenneth Walker III",first_name:"Kenneth",last_name:"Walker",position:"RB",team:"SEA"}};
+assert.equal(resolvePlayer(kennethDirectory,"Kenneth Walker III")?.[0],"8151",
+  "Kenneth Walker must resolve to the canonical directory key, not the stale nested ID 4634");
 assert.match(app, /"kenneth walker iii": \{position:"RB",team:"SEA"\}/);
 
 
