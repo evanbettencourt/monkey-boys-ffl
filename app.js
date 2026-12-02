@@ -1965,8 +1965,8 @@ const PARLAY_PLAYER_ALIASES = {
 const PARLAY_TEAM_ALIASES = {
  "eagles":"Philadelphia Eagles","bengals":"Cincinnati Bengals","giants":"New York Giants","cardinals":"Arizona Cardinals","patriots":"New England Patriots","pats":"New England Patriots","chiefs":"Kansas City Chiefs","bills":"Buffalo Bills","lions":"Detroit Lions","commanders":"Washington Commanders"
 };
-const PARLAY_PLAYER_ID_OVERRIDES = { "lamar jackson": "4881", "justin jefferson": "6794", "kenneth walker iii": "8151", "josh allen": "4984", "antonio williams": "13301", "jaylen waddle": "7526", "chris rodriguez": "10219", "tommy devito": "11292", "quinshon judkins": "12512", "drake london": "8112" };
-const PARLAY_PLAYER_PROFILES = { "kenneth walker iii": {position:"RB",team:"SEA"}, "chris rodriguez": {position:"RB",team:"JAX"}, "tommy devito": {position:"QB",team:"NE"}, "quinshon judkins": {position:"RB",team:"CLE"}, "drake london": {position:"WR",team:"ATL"} };
+const PARLAY_PLAYER_ID_OVERRIDES = { "lamar jackson": "4881", "justin jefferson": "6794", "kenneth walker": "8151", "josh allen": "4984", "antonio williams": "13301", "jaylen waddle": "7526", "chris rodriguez": "10219", "tommy devito": "11292", "quinshon judkins": "12512", "drake london": "8112" };
+const PARLAY_PLAYER_PROFILES = { "kenneth walker": {position:"RB",team:"KC"}, "chris rodriguez": {position:"RB",team:"JAX"}, "tommy devito": {position:"QB",team:"NE"}, "quinshon judkins": {position:"RB",team:"CLE"}, "drake london": {position:"WR",team:"ATL"} };
 function normalizeParlayPlayerName(value){
  return String(value||"").toLowerCase()
   .replace(/\b(jr|sr|ii|iii|iv|v)\.?\b/g,"")
