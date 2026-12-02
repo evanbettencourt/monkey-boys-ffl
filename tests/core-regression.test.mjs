@@ -115,7 +115,7 @@ const kennethDirectory = {
 };
 assert.equal(resolvePlayer(kennethDirectory,"Kenneth Walker III")?.[0],"8151",
   "Kenneth Walker must resolve to the canonical directory key, not the stale nested ID 4634");
-assert.match(app, /"kenneth walker iii": \{position:"RB",team:"SEA"\}/);
+assert.match(app, /"kenneth walker": \\{position:"RB",team:"KC"\\}/);
 
 
  // Playoff status tags must use actual standings wins and a dynamic
