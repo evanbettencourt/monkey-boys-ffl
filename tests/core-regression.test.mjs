@@ -98,15 +98,15 @@ assert.match(app, /"kenneth walker iii": "8151"/);
 // Sleeper's player-directory map key is canonical even if a nested player_id
 // field is stale or points at a duplicate. Reproduce the ID mismatch that kept
 // Kenneth Walker's settled parlay picks in PENDING.
-assert.match(app, /candidatesByName\\.get\\(name\\)\\.push\\(\\[String\\(id\\),p\\]\\)/);
-assert.match(sleeperPlayersApi, /player_id: String\\(id\\)/);
-const resolverMatch = app.match(/function parlayPlayerEntry\\(players, fullName\\)\\{([\\s\\S]*?)\\n\\}/);
-const normalizeNameMatch = app.match(/function normalizeParlayPlayerName\\(value\\)\\{([\\s\\S]*?)\\n\\}/);
-const overrideMatch = app.match(/const PARLAY_PLAYER_ID_OVERRIDES = (\\{[^;]+\\});/);
-const profileMatch = app.match(/const PARLAY_PLAYER_PROFILES = (\\{[^;]+\\});/);
+assert.match(app, /candidatesByName\.get\(name\)\.push\(\[String\(id\),p\]\)/);
+assert.match(sleeperPlayersApi, /player_id: String\(id\)/);
+const resolverMatch = app.match(/function parlayPlayerEntry\(players, fullName\)\{([\s\S]*?)\n\}/);
+const normalizeNameMatch = app.match(/function normalizeParlayPlayerName\(value\)\{([\s\S]*?)\n\}/);
+const overrideMatch = app.match(/const PARLAY_PLAYER_ID_OVERRIDES = (\{[^;]+\});/);
+const profileMatch = app.match(/const PARLAY_PLAYER_PROFILES = (\{[^;]+\});/);
 assert.ok(resolverMatch && normalizeNameMatch && overrideMatch && profileMatch, "Parlay player resolver fixtures are missing");
 const resolver = new Function("PARLAY_PLAYER_ID_OVERRIDES","PARLAY_PLAYER_PROFILES","normalizeParlayPlayerName","PARLAY_PLAYER_INDEX",
-  resolverMatch[0] + "\\nreturn parlayPlayerEntry;");
+  resolverMatch[0] + "\nreturn parlayPlayerEntry;");
 const normalizeName = new Function("value", normalizeNameMatch[1]);
 const resolvePlayer = resolver(new Function("return "+overrideMatch[1])(),new Function("return "+profileMatch[1])(),normalizeName,new WeakMap());
 const kennethDirectory = {"8151": {player_id:"4634",full_name:"Kenneth Walker III",first_name:"Kenneth",last_name:"Walker",position:"RB",team:"SEA"}};
