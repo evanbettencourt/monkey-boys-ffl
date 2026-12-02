@@ -92,7 +92,7 @@ assert.match(app, /"chris rodriguez": \{position:"RB",team:"JAX"\}/);
 assert.match(app, /"tommy devito": \{position:"QB",team:"NE"\}/);
 assert.match(app, /"quinshon judkins": \{position:"RB",team:"CLE"\}/);
 assert.match(app, /"drake london": \{position:"WR",team:"ATL"\}/);
-assert.match(app, /"kenneth walker iii": "8151"/);
+assert.match(app, /"kenneth walker": "8151"/);
 
  
 // Sleeper's player-directory map key is canonical even if a nested player_id
@@ -109,7 +109,10 @@ const resolver = new Function("PARLAY_PLAYER_ID_OVERRIDES","PARLAY_PLAYER_PROFIL
   resolverMatch[0] + "\nreturn parlayPlayerEntry;");
 const normalizeName = new Function("value", normalizeNameMatch[1]);
 const resolvePlayer = resolver(new Function("return "+overrideMatch[1])(),new Function("return "+profileMatch[1])(),normalizeName,new WeakMap());
-const kennethDirectory = {"8151": {player_id:"4634",full_name:"Kenneth Walker III",first_name:"Kenneth",last_name:"Walker",position:"RB",team:"SEA"}};
+const kennethDirectory = {
+  "4634": {player_id:"4634",full_name:"Kenneth Walker III",first_name:"Kenneth",last_name:"Walker",position:"RB",team:"SEA"},
+  "8151": {player_id:"4634",full_name:"Kenneth Walker III",first_name:"Kenneth",last_name:"Walker",position:"RB",team:"KC"}
+};
 assert.equal(resolvePlayer(kennethDirectory,"Kenneth Walker III")?.[0],"8151",
   "Kenneth Walker must resolve to the canonical directory key, not the stale nested ID 4634");
 assert.match(app, /"kenneth walker iii": \{position:"RB",team:"SEA"\}/);
