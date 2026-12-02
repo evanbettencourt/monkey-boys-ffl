@@ -330,7 +330,18 @@ function renderPowerRankings(week) {
       '<div class="bl-wrap"><div class="bl">'+(entry.note?escapeHtml(entry.note):'<span class="pr-note-pending">Commentary pending.</span>')+'</div></div></div></article>';
   }).join("");
   setTextIfPresent("pr-rank-count",hasEdition?edition.rankings.length+" / 12 RANKED":"12 MANAGERS");
-  const reveal=$("pr-reveal");if(reveal){reveal.hidden=!hasEdition;reveal.textContent="REVEAL RANKINGS";window.initPowerRankingsReveal?.();}
+  const reveal=$("pr-reveal"),stage=$("pr-stage"),latestPublishedWeek=Math.max(0,...publishedWeeks),isHistoricalEdition=hasEdition&&week<latestPublishedWeek;
+  if(stage)stage.classList.remove("armed","running","revealed");
+  if(reveal){
+    reveal.hidden=!hasEdition||isHistoricalEdition;
+    reveal.textContent="REVEAL RANKINGS";
+    if(isHistoricalEdition){
+      // Archived editions are always fully visible; only the newest edition
+      // uses the reveal animation. This also exposes historical weekly scores
+      // and standings immediately when switching editions.
+      if(stage)stage.classList.add("revealed");
+    }else if(hasEdition)window.initPowerRankingsReveal?.();
+  }
   const scores=(state.weeks[week]||[]).filter(m=>num(m.points)>0).sort((a,b)=>num(b.points)-num(a.points));
   const matchupResults=calculateWeek(week).results,outcomeByRoster=new Map();
   for(const matchup of matchupResults){
