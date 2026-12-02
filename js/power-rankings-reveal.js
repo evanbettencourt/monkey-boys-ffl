@@ -1,6 +1,9 @@
 (function(){ "use strict"; window.initPowerRankingsReveal=function(){
 var stage=document.getElementById("pr-stage"),board=stage&&stage.querySelector(".pr-board"),button=document.getElementById("pr-reveal");if(!stage||!board||!button)return;
 button.replaceWith(button.cloneNode(true));button=document.getElementById("pr-reveal");
+// A previous reveal hides/disables the button inline. Reset those states whenever
+// an edition is rendered again so returning to the latest edition is revealable.
+button.style.display="";button.disabled=false;button.hidden=false;
 var cards=Array.prototype.slice.call(board.querySelectorAll(".pr-card"));stage.classList.remove("armed","running","revealed");cards.forEach(function(c){c.style.order="";c.style.transform="";c.style.transition="";c.classList.remove("moving","landed");});
 if(!cards.length){button.hidden=true;return;}button.hidden=false;
 var reduced=window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches;
