@@ -263,6 +263,33 @@ const EDITORIAL_EDITIONS = {
       "Standings watch: Kevin leads at 17-5, with Colby one game back at 16-6",
       "Playoff picture: Ders and Tanz are mathematically eliminated; the top six remain Kevin, Colby, Ben, Marc, Evan and Brandon"
     ]
+  },
+  12: {
+    date: "DECEMBER 2, 2026",
+    rankings: [
+      { manager: "Ben", note: "Ben stays at No. 1, but the schedule-luck tax continues. He scored 114.96, cleared the league median, and still took a head-to-head loss to Brandon's 135.78. At 16-8, the record is still excellent, but another week where a solid score turns into a loss is getting frustrating." },
+      { manager: "Colby", note: "Colby moves up to No. 2 after another dominant 2-0 week, and the résumé is getting hard to argue with: 18-6, tied for the league's best record, and first in points. Chuba Hubbard is looking like the best pick in the draft, but the quarterback room is still the biggest question mark heading into the playoffs. If that spot holds up, Colby has a real shot to make a run." },
+      { manager: "Marc", note: "Marc jumps Kevin after taking care of business against Butta with a 2-0 week. At 17-7, he's just one game behind the leaders, and the recent player trends are encouraging: Cam Ward has been dominating over the past month, while Jonathan Taylor has bounced back since the Colts released Daniel Jones and moved to Anthony Richardson at quarterback. Marc is hitting his stride at the right time." },
+      { manager: "Kevin", note: "Kevin drops to No. 4 despite beating Pat, because a 91.86-point week left him below the league median and limited the result to 1-1. He's still 18-6 and second in total points, so there's no shortage of production overall. The QB2 spot remains a clear crutch on this team's upside, especially with the playoffs approaching." },
+      { manager: "Evan", note: "Evan handles Tanz for a 2-0 week and stays ahead of Brandon in the rankings. Jahmyr Gibbs has the kind of weekly upside that can keep Evan in a game against anyone, but Colston Loveland's injury puts him in a tougher spot at tight end. At 15-9 and fourth in points, there's still plenty of ceiling here." },
+      { manager: "Brandon", note: "Brandon gets a big 2-0 week by taking down Ben with 135.78, the highest score in the league. Joe Milton had an amazing game against Dallas, but he won't get to play the Cowboys every week; Milton's playoff schedule is the real question as the matchups get tougher. Brandon remains in a strong position at 15-9 and third in points." },
+      { manager: "Joey", note: "Joey's loss to Colby drops him to 11-13, and the playoff path is now extremely narrow. He needs to go 4-0 over the final four weeks and have either Evan or Brandon go 0-4 to sneak in. With injuries and bye weeks still ahead, Joey may need to get aggressive with his roster if he wants to keep that slim chance alive." },
+      { manager: "Pat", note: "Pat also falls to 11-13 after losing to Kevin, and his playoff situation is just as difficult: he needs a perfect 4-0 finish and either Evan or Brandon to lose out. Tyler Shough's injury adds another problem at quarterback, so Pat may need to make some difficult roster decisions with injuries and bye weeks still ahead. The path is narrow, but it is not completely closed." },
+      { manager: "Butta", note: "Butta is officially eliminated from playoff contention after falling to Marc, and he also cannot finish in last place. At 9-15, the postseason is no longer a possibility, so the remaining schedule won't change that part of the picture. He'll have a chance to affect the race for the teams still competing, but his own playoff chase is over." },
+      { manager: "Lee", note: "Lee takes care of Ders for a 2-0 week, moving to 9-15, but the result doesn't change his playoff status. He's officially eliminated from contention and cannot finish in last place. The win is a positive result, even if it comes too late to change his season's direction." },
+      { manager: "Ders", note: "Ders came within a whisker of reaching the league median, with Jalen Coker's Monday night performance nearly getting him there before he fell just short. The 113.04-point finish left him below the 114.00 median, and the loss to Lee made it a 0-2 week. At 3-21, the focus remains on avoiding last place." },
+      { manager: "Tanz", note: "Tanz drops to 2-22 after losing to Evan, but the gap to Ders remains exactly what it was last week: one game. The last-place finish is still not guaranteed, though he'll need to find a way to turn some of these weeks into wins. With four weeks left, there's still time to make the race interesting." }
+    ],
+    headline: "Ben stays on top as Colby and Marc make their move",
+    feature: "Week 12 brought another reminder that the standings and the power rankings tell different stories. Ben remains No. 1 despite losing to Brandon after clearing the median, while Colby and Marc both deliver 2-0 weeks to climb the rankings. Brandon posts the week's top score at 135.78, and the playoff picture tightens: Colby, Ben, Kevin and Marc have clinched, while Joey and Pat are down to a very specific path back into contention. At the bottom, Ders narrowly misses the median and Tanz remains one game behind him.",
+    notes: [
+      "Top score: Brandon — 135.78 points",
+      "Lowest score: Joey — 81.22 points",
+      "League median: 114.00; Ben cleared it by 0.96 but still lost head-to-head",
+      "Biggest blowout: Colby beat Joey 135.44–81.22, a 54.22-point margin",
+      "2-0 weeks: Colby, Marc, Evan, Brandon and Lee",
+      "Playoff picture: Colby, Ben, Kevin and Marc have clinched; Butta and Lee are eliminated"
+    ]
   }
 };
 function renderPowerRankings(week) {
