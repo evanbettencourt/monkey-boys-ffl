@@ -1,6 +1,9 @@
 name: Publish playoff editions
 on:
   workflow_dispatch:
+  schedule:
+    # Run after Sleeper's Tuesday midnight ET week rollover (UTC stays DST-safe).
+    - cron: "17 6 * * 2"
   push:
     branches:
       - main
