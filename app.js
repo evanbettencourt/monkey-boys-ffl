@@ -1984,8 +1984,8 @@ const PARLAY_PLAYER_ALIASES = {
 const PARLAY_TEAM_ALIASES = {
  "eagles":"Philadelphia Eagles","bengals":"Cincinnati Bengals","giants":"New York Giants","cardinals":"Arizona Cardinals","patriots":"New England Patriots","pats":"New England Patriots","chiefs":"Kansas City Chiefs","bills":"Buffalo Bills","lions":"Detroit Lions","commanders":"Washington Commanders"
 };
-const PARLAY_PLAYER_ID_OVERRIDES = { "lamar jackson": "4881", "justin jefferson": "6794", "kenneth walker": "8151", "josh allen": "4984", "antonio williams": "13301", "jaylen waddle": "7526", "chris rodriguez": "10219", "tommy devito": "11292", "quinshon judkins": "12512", "drake london": "8112" };
-const PARLAY_PLAYER_PROFILES = { "kenneth walker": {position:"RB",team:"KC"}, "chris rodriguez": {position:"RB",team:"JAX"}, "tommy devito": {position:"QB",team:"NE"}, "quinshon judkins": {position:"RB",team:"CLE"}, "drake london": {position:"WR",team:"ATL"} };
+const PARLAY_PLAYER_ID_OVERRIDES = { "lamar jackson": "4881", "justin jefferson": "6794", "kenneth walker": "8151", "josh allen": "4984", "antonio williams": "13301", "jaylen waddle": "7526", "chris rodriguez": "10219", "tommy devito": "11292", "quinshon judkins": "12512", "drake london": "8112", "jacory croskey merritt": "12533" };
+const PARLAY_PLAYER_PROFILES = { "kenneth walker": {position:"RB",team:"KC"}, "chris rodriguez": {position:"RB",team:"JAX"}, "tommy devito": {position:"QB",team:"NE"}, "quinshon judkins": {position:"RB",team:"CLE"}, "drake london": {position:"WR",team:"ATL"}, "jacory croskey merritt": {position:"RB",team:"WAS",full_name:"Jacory Croskey-Merritt"} };
 function normalizeParlayPlayerName(value){
  return String(value||"").toLowerCase()
   .replace(/\b(jr|sr|ii|iii|iv|v)\.?\b/g,"")
@@ -2050,6 +2050,13 @@ function parlayPlayerEntry(players, fullName){
    if(!selected&&name==="lamar jackson")selected=candidates.find(([,p])=>String(p.position||"").toUpperCase()==="QB"&&String(p.team||"").toUpperCase()==="BAL");
    if(!selected&&!overrideId)selected=candidates[0];
    if(selected)index.set(name,selected);
+  }
+  // Some Sleeper directory snapshots omit a player even though the stats feed
+  // already includes the canonical player ID. Use verified ID/profile fallbacks.
+  for(const [name,id] of Object.entries(PARLAY_PLAYER_ID_OVERRIDES)){
+   if(index.has(name))continue;
+   const profile=PARLAY_PLAYER_PROFILES[name];
+   if(profile)index.set(name,[id,{full_name:profile.full_name||name,position:profile.position,team:profile.team}]);
   }
   PARLAY_PLAYER_INDEX.set(players,index);
  }
