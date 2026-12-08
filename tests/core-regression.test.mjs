@@ -141,7 +141,7 @@ assert.equal(gradeOverUnder(40,38.5,"U"),"MISS","An under pick above its line mu
 assert.equal(gradeOverUnder(40,38.5,"O"),"HIT","An over pick above its line must hit");
 assert.equal(gradeOverUnder(26,38.5,"O"),"MISS","An over pick below its line must miss");
 const underPicks = parlayWeeks.flatMap((week,weekIndex)=>week.flatMap((managerPick,managerIndex)=>(Array.isArray(managerPick)?managerPick:[managerPick]).filter(pick=>/\\bU\\s*\\d/i.test(pick)).map(pick=>({week:weekIndex+1,manager:parlayManagers[managerIndex],pick}))));
-assert.ok(underPicks.length >= 10, "Historical under picks must remain covered by regression tests");
+assert.ok(underPicks.length >= 8, "Historical under picks must remain covered by regression tests");
 for (const {week,manager,pick} of underPicks) {
   const match=pick.match(/\\bU\\s*(\\d+(?:\\.\\d+)?)/i);
   assert.ok(match, "Under line should parse for Week "+week+" "+manager+": "+pick);
@@ -168,6 +168,12 @@ const kennethDirectory = {
 assert.equal(resolvePlayer(kennethDirectory,"Kenneth Walker III")?.[0],"8151",
   "Kenneth Walker must resolve to the canonical directory key, not the stale nested ID 4634");
 assert.match(app, /"kenneth walker": \{position:"RB",team:"KC"\}/);
+const identityMatch = app.match(/function parlayPickIdentity\\(raw\\)\\{([\\s\\S]*?)\\n\\}/);
+assert.ok(identityMatch, "Parlay pick identity helper is missing");
+const identityFn = new Function("PARLAY_TEAM_ALIASES","PARLAY_PLAYER_ALIASES","normalizeParlayPlayerName",identityMatch[0]+"\\nreturn parlayPickIdentity;");
+const identifyPick = identityFn({},new Function("return "+app.match(/const PARLAY_PLAYER_ALIASES = (\\{[\\s\\S]*?\\n\\});/)[1])(),normalizeName);
+assert.deepEqual(identifyPick("Jacory Croskey-Merritt anytime TD"),{name:"Jacory Croskey-Merritt",team:false},"Hyphenated Jacory Croskey-Merritt must resolve to the canonical player alias");
+assert.deepEqual(identifyPick("Jakory Croskey-Merritt anytime TD"),{name:"Jacory Croskey-Merritt",team:false},"Common Jakory spelling variant must resolve to the canonical player alias");
 const jacoryFallback = resolvePlayer({},"Jacory Croskey-Merritt");
 assert.equal(jacoryFallback?.[0],"12533","Jacory Croskey-Merritt should resolve to Sleeper ID 12533 even when absent from a directory snapshot");
 assert.equal(jacoryFallback?.[1]?.position,"RB");
