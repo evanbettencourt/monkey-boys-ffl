@@ -132,7 +132,7 @@ assert.match(app, /"kenneth walker": "8151"/);
 // field is stale or points at a duplicate. Reproduce the ID mismatch that kept
 // Over/under grading is shared across every prop family. U is strictly below
 // the line, O is strictly above it, and an exact line is a push.
-const overUnderMatch = app.match(/function gradeParlayOverUnder\\(value,threshold,direction\\)\\{([\\s\\S]*?)\\n\\}/);
+const overUnderMatch = app.match(/function gradeParlayOverUnder\(value,threshold,direction\)\{([\s\S]*?)\n\}/);
 assert.ok(overUnderMatch, "Shared over/under grading helper is missing");
 const gradeOverUnder = new Function("value","threshold","direction",overUnderMatch[1]);
 assert.equal(gradeOverUnder(26,38.5,"U"),"HIT","Pat's 26 rushing yards must hit U38.5");
@@ -140,10 +140,10 @@ assert.equal(gradeOverUnder(38.5,38.5,"U"),"PUSH","An exact under line must push
 assert.equal(gradeOverUnder(40,38.5,"U"),"MISS","An under pick above its line must miss");
 assert.equal(gradeOverUnder(40,38.5,"O"),"HIT","An over pick above its line must hit");
 assert.equal(gradeOverUnder(26,38.5,"O"),"MISS","An over pick below its line must miss");
-const underPicks = parlayWeeks.flatMap((week,weekIndex)=>week.flatMap((managerPick,managerIndex)=>(Array.isArray(managerPick)?managerPick:[managerPick]).filter(pick=>/\\bU\\s*\\d/i.test(pick)).map(pick=>({week:weekIndex+1,manager:parlayManagers[managerIndex],pick}))));
+const underPicks = parlayWeeks.flatMap((week,weekIndex)=>week.flatMap((managerPick,managerIndex)=>(Array.isArray(managerPick)?managerPick:[managerPick]).filter(pick=>/\bU\s*\d/i.test(pick)).map(pick=>({week:weekIndex+1,manager:parlayManagers[managerIndex],pick}))));
 assert.ok(underPicks.length >= 8, "Historical under picks must remain covered by regression tests");
 for (const {week,manager,pick} of underPicks) {
-  const match=pick.match(/\\bU\\s*(\\d+(?:\\.\\d+)?)/i);
+  const match=pick.match(/\bU\s*(\d+(?:\.\d+)?)/i);
   assert.ok(match, "Under line should parse for Week "+week+" "+manager+": "+pick);
   assert.equal(gradeOverUnder(Number(match[1])-1,Number(match[1]),"U"),"HIT","Below-line value should hit Week "+week+" "+manager+": "+pick);
   assert.equal(gradeOverUnder(Number(match[1])+1,Number(match[1]),"U"),"MISS","Above-line value should miss Week "+week+" "+manager+": "+pick);
@@ -168,10 +168,10 @@ const kennethDirectory = {
 assert.equal(resolvePlayer(kennethDirectory,"Kenneth Walker III")?.[0],"8151",
   "Kenneth Walker must resolve to the canonical directory key, not the stale nested ID 4634");
 assert.match(app, /"kenneth walker": \{position:"RB",team:"KC"\}/);
-const identityMatch = app.match(/function parlayPickIdentity\\(raw\\)\\{([\\s\\S]*?)\\n\\}/);
+const identityMatch = app.match(/function parlayPickIdentity\(raw\)\{([\s\S]*?)\n\}/);
 assert.ok(identityMatch, "Parlay pick identity helper is missing");
-const identityFn = new Function("PARLAY_TEAM_ALIASES","PARLAY_PLAYER_ALIASES","normalizeParlayPlayerName",identityMatch[0]+"\\nreturn parlayPickIdentity;");
-const identifyPick = identityFn({},new Function("return "+app.match(/const PARLAY_PLAYER_ALIASES = (\\{[\\s\\S]*?\\n\\});/)[1])(),normalizeName);
+const identityFn = new Function("PARLAY_TEAM_ALIASES","PARLAY_PLAYER_ALIASES","normalizeParlayPlayerName",identityMatch[0]+"\nreturn parlayPickIdentity;");
+const identifyPick = identityFn({},new Function("return "+app.match(/const PARLAY_PLAYER_ALIASES = (\{[\s\S]*?\n\});/)[1])(),normalizeName);
 assert.deepEqual(identifyPick("Jacory Croskey-Merritt anytime TD"),{name:"Jacory Croskey-Merritt",team:false},"Hyphenated Jacory Croskey-Merritt must resolve to the canonical player alias");
 assert.deepEqual(identifyPick("Jakory Croskey-Merritt anytime TD"),{name:"Jacory Croskey-Merritt",team:false},"Common Jakory spelling variant must resolve to the canonical player alias");
 const jacoryFallback = resolvePlayer({},"Jacory Croskey-Merritt");
