@@ -2181,8 +2181,8 @@ function gradeParlayPick(pick,stats,players,schedule,diagnostics={}){
   const line=raw.match(/\b(O|U)\s*(\d+(?:\.\d+)?)/i);
   if(!line)return {status:"REVIEW",detail:"Combined rushing + receiving yard threshold unclear"};
   const rush=parlayStatNumber(stat,"rush_yd")??0,receiving=parlayStatNumber(stat,"rec_yd")??0,total=rush+receiving,threshold=Number(line[2]);
-  const hit=line[1].toUpperCase()==="U"?total<threshold:total>threshold,push=total===threshold;
-  return {status:push?"PUSH":hit?"HIT":"MISS",detail:total+" total yds ("+rush+" rush · "+receiving+" rec)"};
+  const status=gradeParlayOverUnder(total,threshold,line[1].toUpperCase());
+  return {status,detail:total+" total yds ("+rush+" rush · "+receiving+" rec)"};
  }
  if(/yards?\s*\+\s*TD/i.test(raw)){
   const yards=parlayStatNumber(stat,"rush_yd"),td=["rush_td","rec_td","def_td","st_td","fum_rec_td"].reduce((sum,key)=>sum+(parlayStatNumber(stat,key)||0),0);
@@ -2196,8 +2196,8 @@ function gradeParlayPick(pick,stats,players,schedule,diagnostics={}){
   if(threshold==null)return {status:"REVIEW",detail:"Passing TD threshold unclear"};
   // Sleeper omits zero-valued counting stats from some player rows.
   const value=parlayStatNumber(stat,"pass_td")??0;
-  const push=!plus&&value===threshold,hit=plus?value>=threshold:overUnder[1].toUpperCase()==="U"?value<threshold:value>threshold;
-  return {status:push?"PUSH":hit?"HIT":"MISS",detail:value+" pass TD"};
+  const status=plus?(value>=threshold?"HIT":"MISS"):gradeParlayOverUnder(value,threshold,overUnder[1].toUpperCase());
+  return {status,detail:value+" pass TD"};
  }
  if(/\bTD\b/i.test(raw)){
   const total=["rush_td","rec_td","def_td","st_td","fum_rec_td"].reduce((sum,key)=>sum+(parlayStatNumber(stat,key)||0),0);
@@ -2226,9 +2226,8 @@ function gradeParlayPick(pick,stats,players,schedule,diagnostics={}){
  // Sleeper omits zero-valued counting stats from some player rows.
  // Once the player's game is final, an omitted prop stat is a recorded zero.
  const value=parlayStatNumber(stat,key)??0;
- const hit=plus||bare?value>=threshold:overUnder?.[1].toUpperCase()==="U"?value<threshold:value>threshold;
- const push=!plus&&!bare&&value===threshold;
- return {status:push?"PUSH":hit?"HIT":"MISS",detail:value+" "+label};
+ const status=plus||bare?(value>=threshold?"HIT":"MISS"):gradeParlayOverUnder(value,threshold,overUnder?.[1].toUpperCase());
+ return {status,detail:value+" "+label};
 }
 function summarizeParlayResults(results){
  const statuses=results.filter(r=>r.status!=="NA").map(r=>r.status);
