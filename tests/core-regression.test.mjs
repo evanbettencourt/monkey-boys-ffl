@@ -140,6 +140,9 @@ assert.equal(gradeOverUnder(38.5,38.5,"U"),"PUSH","An exact under line must push
 assert.equal(gradeOverUnder(40,38.5,"U"),"MISS","An under pick above its line must miss");
 assert.equal(gradeOverUnder(40,38.5,"O"),"HIT","An over pick above its line must hit");
 assert.equal(gradeOverUnder(26,38.5,"O"),"MISS","An over pick below its line must miss");
+assert.ok(app.includes("gradeParlayOverUnder(total,threshold,line[1].toUpperCase())"),"Combined-yard props must use shared U/O grading");
+assert.ok(app.includes("gradeParlayOverUnder(value,threshold,overUnder[1].toUpperCase())"),"Passing-TD props must use shared U/O grading");
+assert.ok(app.includes("gradeParlayOverUnder(value,threshold,overUnder?.[1].toUpperCase())"),"Standard yardage/counting props must use shared U/O grading");
 const underPicks = parlayWeeks.flatMap((week,weekIndex)=>week.flatMap((managerPick,managerIndex)=>(Array.isArray(managerPick)?managerPick:[managerPick]).filter(pick=>/\bU\s*\d/i.test(pick)).map(pick=>({week:weekIndex+1,manager:parlayManagers[managerIndex],pick}))));
 assert.ok(underPicks.length >= 8, "Historical under picks must remain covered by regression tests");
 for (const {week,manager,pick} of underPicks) {
