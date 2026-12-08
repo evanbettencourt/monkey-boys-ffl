@@ -8,7 +8,7 @@ Use this checklist whenever the league manager says a fantasy/NFL week is comple
 - Sleeper league ID: `1313563024161787904`.
 - Distinguish the latest fully completed NFL/fantasy week from Sleeper's active week. Sleeper rolls its active week at 12:00 a.m. Eastern Tuesday.
 - Verify completion from actual Sleeper matchup scores and NFL game finals; do not assume a week is complete from the calendar alone.
-- The League page's default week follows Sleeper's active week. Historical views must remain selectable.
+- The League page defaults to the latest fully completed week, bounded by Sleeper's active week. An in-progress week must not replace the latest completed week. Historical views must remain selectable.
 
 ## Weekly work checklist
 
