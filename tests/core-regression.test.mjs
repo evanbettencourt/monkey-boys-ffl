@@ -63,6 +63,7 @@ const parlayWeeksMatch = app.match(/const PARLAY_WEEKS=(\[[\s\S]*?\])\s*\nconst 
 assert.ok(parlayWeeksMatch, "Parlay week data declaration is missing");
 const parlayWeeks = new Function("return " + parlayWeeksMatch[1])();
 assert.equal(parlayWeeks.length, 13, "Week 13 picks must be a separate week");
+assert.match(app, /for\(let start=1;start<=13;start\+=3\)\{[\s\S]*?Math\.min\(3,14-start\)/, "Parlay history loader must request Week 13 data");
 const parlayManagers = ["Evan","Tanz","Ben","Brandon","Colby","Joey","Marc","Butta","Lee","Ders","Pat","Kevin"];
 const week11Text = JSON.stringify(parlayWeeks[10]);
 assert.ok(!week11Text.includes("Chris Rodriguez"), "Week 12 picks must not be nested in Week 11");
