@@ -12,6 +12,19 @@
   const $ = id => document.getElementById(id);
   const fmt = value => (Number(value) || 0).toFixed(2);
 
+  const EDITORIAL_DIRECTIVE = [
+    "MANDATORY EDITORIAL STANDARD — TEAM-FIRST, NARRATIVE-BASED BLURBS",
+    "Write every power-ranking blurb as a short narrative about the TEAM and its season/week trajectory, not as a recap of individual players.",
+    "Lead with the team's identity, current direction, and league context: momentum, consistency, volatility, resilience, depth, roster construction, manager decisions, matchup results, standings pressure, or playoff outlook.",
+    "Build a clear team-level story with cause and effect. Explain what the team's results or trends say about its outlook; do not merely list facts.",
+    "Player names, individual stats, injuries, and news are supporting evidence only. Mention a player only when that detail materially explains a team-level development, and immediately connect it back to the team's outlook.",
+    "Do NOT make a player the subject or opening hook. Do NOT write player-by-player summaries, injury reports, stat lines, fantasy-point recaps, or blurbs that would read like a player news feed.",
+    "Do NOT force player names into a blurb just because roster/news data is available. Prefer team-level language such as roster depth, offensive firepower, lineup stability, roster construction, or manager moves when accurate.",
+    "Use the supplied standings, scores, transactions, roster snapshot, and player news to understand context—not as a checklist of details that must appear in the blurb.",
+    "Each blurb should sound distinct and specific to that manager's team. Avoid repetitive templates, generic praise, and unsupported claims.",
+    "Before finalizing each blurb, check: Is the team the main character? Is there a coherent team-level narrative? Could the blurb stand without naming a player? If not, rewrite it around the team."
+  ].join("\n");
+
   let league, users = [], rosters = [], players = {}, teams = new Map();
   let maxWeek = 17, reportReady = false;
 
@@ -337,6 +350,8 @@
       section("06  /  EDITORIAL NOTES TO ADD");
       lines.push("• Injuries, expected return timelines, or role changes not reflected accurately by Sleeper:");
       lines.push("• Major league context, manager tendencies, trade evaluations, or other notes:");
+      lines.push("");
+      lines.push(EDITORIAL_DIRECTIVE);
       $("pr-report-output").value = lines.join("\n");
       copy.disabled = false;
       reportReady = true;
