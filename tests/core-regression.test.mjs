@@ -5,9 +5,19 @@ const html = await readFile("index.html", "utf8");
 const app = await readFile("app.js", "utf8");
 const sleeperPlayersApi = await readFile("functions/api/sleeper-players.js", "utf8");
 const revealScript = await readFile("js/power-rankings-reveal.js", "utf8");
+const rankingsReport = await readFile("js/weekly-rankings-report.js", "utf8");
 
 // Catch parse-time failures before any browser code can execute.
 new Function(app);
+
+// The weekly report must always carry the non-optional team-first narrative brief
+// into the copied prompt, so editorial feedback cannot disappear between weeks.
+assert.match(rankingsReport, /MANDATORY EDITORIAL STANDARD — TEAM-FIRST, NARRATIVE-BASED BLURBS/);
+assert.match(rankingsReport, /TEAM the main character/);
+assert.match(rankingsReport, /Player names, individual stats, injuries, and news are supporting evidence only/);
+assert.match(rankingsReport, /Do NOT make a player the subject or opening hook/);
+assert.match(rankingsReport, /Could the blurb stand without naming a player/);
+assert.match(rankingsReport, /lines\.push\(EDITORIAL_DIRECTIVE\)/);
 
 // Every navigation tab must have exactly one matching panel.
 const tabs = [...html.matchAll(/class="nav-tab[^"]*"[^>]*data-tab="([^"]+)"/g)].map(m => m[1]);
