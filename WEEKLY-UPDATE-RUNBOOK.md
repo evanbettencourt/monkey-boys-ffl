@@ -20,7 +20,13 @@ Use this checklist whenever the league manager says a fantasy/NFL week is comple
 
 2. **Power Rankings**
    - Identify whether a new weekly edition is ready.
-   - Preserve weekly rank movement and the established team-context (not player-focused) blurb style.
+   - Preserve weekly rank movement and enforce the mandatory **team-first, narrative-based** blurb standard on every draft.
+   - Make each team the main character: tell a distinct story about its identity, trajectory, momentum, consistency/volatility, roster construction, manager decisions, results, standings pressure, or playoff outlook.
+   - Build a coherent team-level narrative with cause and effect; explain what the team's performance and context mean for its outlook rather than listing facts.
+   - Treat player names, stats, injuries, and news as supporting evidence only. Mention a player only when materially necessary to explain a team-level development, and connect the detail back to the team immediately.
+   - Never lead with an individual player or write player-centric recaps, stat summaries, injury reports, or player-news blurbs. Do not force names into blurbs just because player data is available.
+   - Before delivery, review every blurb: the team must be the subject, the narrative must be distinct and specific, and it should still work without naming a player. Rewrite any blurb that fails.
+   - The private weekly rankings report builder appends this editorial standard to every copied report; do not omit or override it during drafting.
    - Do not invent rankings, ordering, or blurbs. If the user has not supplied/approved the new edition content, report **Needs user input** and leave the prior published edition intact.
    - Ensure historical editions remain accessible and historical editions do not require the reveal gate.
 
