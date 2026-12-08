@@ -130,6 +130,25 @@ assert.match(app, /"kenneth walker": "8151"/);
  
 // Sleeper's player-directory map key is canonical even if a nested player_id
 // field is stale or points at a duplicate. Reproduce the ID mismatch that kept
+// Over/under grading is shared across every prop family. U is strictly below
+// the line, O is strictly above it, and an exact line is a push.
+const overUnderMatch = app.match(/function gradeParlayOverUnder\\(value,threshold,direction\\)\\{([\\s\\S]*?)\\n\\}/);
+assert.ok(overUnderMatch, "Shared over/under grading helper is missing");
+const gradeOverUnder = new Function("value","threshold","direction",overUnderMatch[1]);
+assert.equal(gradeOverUnder(26,38.5,"U"),"HIT","Pat's 26 rushing yards must hit U38.5");
+assert.equal(gradeOverUnder(38.5,38.5,"U"),"PUSH","An exact under line must push");
+assert.equal(gradeOverUnder(40,38.5,"U"),"MISS","An under pick above its line must miss");
+assert.equal(gradeOverUnder(40,38.5,"O"),"HIT","An over pick above its line must hit");
+assert.equal(gradeOverUnder(26,38.5,"O"),"MISS","An over pick below its line must miss");
+const underPicks = parlayWeeks.flatMap((week,weekIndex)=>week.flatMap((managerPick,managerIndex)=>(Array.isArray(managerPick)?managerPick:[managerPick]).filter(pick=>/\\bU\\s*\\d/i.test(pick)).map(pick=>({week:weekIndex+1,manager:parlayManagers[managerIndex],pick}))));
+assert.ok(underPicks.length >= 10, "Historical under picks must remain covered by regression tests");
+for (const {week,manager,pick} of underPicks) {
+  const match=pick.match(/\\bU\\s*(\\d+(?:\\.\\d+)?)/i);
+  assert.ok(match, "Under line should parse for Week "+week+" "+manager+": "+pick);
+  assert.equal(gradeOverUnder(Number(match[1])-1,Number(match[1]),"U"),"HIT","Below-line value should hit Week "+week+" "+manager+": "+pick);
+  assert.equal(gradeOverUnder(Number(match[1])+1,Number(match[1]),"U"),"MISS","Above-line value should miss Week "+week+" "+manager+": "+pick);
+}
+assert.match(app, /"jakory croskey merritt":"Jacory Croskey-Merritt"/i, "Common Jakory misspelling must normalize to the canonical Jacory player");
 // Kenneth Walker's settled parlay picks in PENDING.
 assert.match(app, /candidatesByName\.get\(name\)\.push\(\[String\(id\),p\]\)/);
 assert.match(sleeperPlayersApi, /player_id: String\(id\)/);
