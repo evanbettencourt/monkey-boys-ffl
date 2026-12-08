@@ -13,7 +13,7 @@ new Function(app);
 // The weekly report must always carry the non-optional team-first narrative brief
 // into the copied prompt, so editorial feedback cannot disappear between weeks.
 assert.match(rankingsReport, /MANDATORY EDITORIAL STANDARD — TEAM-FIRST, NARRATIVE-BASED BLURBS/);
-assert.match(rankingsReport, /TEAM the main character/);
+assert.match(rankingsReport, /Is the team the main character/);
 assert.match(rankingsReport, /Player names, individual stats, injuries, and news are supporting evidence only/);
 assert.match(rankingsReport, /Do NOT make a player the subject or opening hook/);
 assert.match(rankingsReport, /Could the blurb stand without naming a player/);
