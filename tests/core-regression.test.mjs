@@ -4,6 +4,7 @@ import { readFile } from "node:fs/promises";
 const html = await readFile("index.html", "utf8");
 const app = await readFile("app.js", "utf8");
 const sleeperPlayersApi = await readFile("functions/api/sleeper-players.js", "utf8");
+const revealScript = await readFile("js/power-rankings-reveal.js", "utf8");
 
 // Catch parse-time failures before any browser code can execute.
 new Function(app);
