@@ -27,6 +27,9 @@ Use this checklist whenever the league manager says a fantasy/NFL week is comple
    - Never lead with an individual player or write player-centric recaps, stat summaries, injury reports, or player-news blurbs. Do not force names into blurbs just because player data is available.
    - Before delivery, review every blurb: the team must be the subject, the narrative must be distinct and specific, and it should still work without naming a player. Rewrite any blurb that fails.
    - The private weekly rankings report builder appends this editorial standard to every copied report; do not omit or override it during drafting.
+   - Treat points against (PA) as schedule luck, never as a negative. Managers cannot play defense or control opponents' scores; high PA must not lower a team's ranking or be used to criticize its roster or management.
+   - PA may be mentioned neutrally to explain why a team's head-to-head record understates its strength, when supported by points-for, all-play, or other team-quality indicators. Do not automatically award a ranking boost for high PA either.
+   - Base evaluations on points for, all-play performance, weekly scoring consistency, roster depth/availability, transactions, matchup results, and outlook—not opponents' scoring totals.
    - Do not invent rankings, ordering, or blurbs. If the user has not supplied/approved the new edition content, report **Needs user input** and leave the prior published edition intact.
    - Ensure historical editions remain accessible and historical editions do not require the reveal gate.
 
