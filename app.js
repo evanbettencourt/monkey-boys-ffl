@@ -2088,7 +2088,10 @@ function parlayPlayerEntry(players, fullName){
  return index.get(normalizeParlayPlayerName(fullName))||null;
 }
 function parlayStatNumber(stat,key){const value=stat?.[key];return value==null||!Number.isFinite(Number(value))?null:Number(value);}
-function gradeParlayOverUnder(value,threshold,direction){if(value===threshold)return "PUSH";return (direction==="U"?value<threshold:value>threshold)?"HIT":"MISS";}
+function gradeParlayOverUnder(value,threshold,direction){
+ if(value===threshold)return "PUSH";
+ return (direction==="U"?value<threshold:value>threshold)?"HIT":"MISS";
+}
 function parlayPickIdentity(raw){
  const lower=String(raw||"").toLowerCase(),normalized=normalizeParlayPlayerName(raw);
  const team=Object.keys(PARLAY_TEAM_ALIASES).find(name=>lower.includes(name));
