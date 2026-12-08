@@ -15,6 +15,11 @@
       "week": 12,
       "publishedAt": "2026-12-01T18:20:58.796Z",
       "file": "week-12.json"
+    },
+    {
+      "week": 13,
+      "publishedAt": "2026-12-08T12:26:51.793Z",
+      "file": "week-13.json"
     }
   ]
 }
