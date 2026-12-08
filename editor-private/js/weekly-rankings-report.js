@@ -14,6 +14,12 @@
 
   const EDITORIAL_DIRECTIVE = [
     "MANDATORY EDITORIAL STANDARD — TEAM-FIRST, NARRATIVE-BASED BLURBS",
+    "MANDATORY EVALUATION RULE — POINTS AGAINST IS NEVER A NEGATIVE",
+    "Never use points against (PA) as a negative, weakness, criticism, tie-breaker against a team, or reason to lower its power ranking.",
+    "Fantasy managers do not control their opponents’ scores and cannot play defense; high PA is schedule variance / bad luck, not a flaw in team quality or management.",
+    "If PA is discussed, frame it neutrally as strength of schedule context. When a team has strong points for, all-play results, or other evidence of quality but a worse head-to-head record alongside unusually high PA, PA may support the interpretation that its record understates its true strength.",
+    "Do not automatically reward high PA either. Treat it as neutral evidence that can explain a record-strength gap, never as a standalone ranking boost or penalty.",
+    "Base team evaluations on controllable or team-strength indicators: points for, all-play performance, weekly scoring consistency, roster depth and availability, transactions, matchup results, and forward-looking outlook. Interpret wins/losses in context rather than blaming a team for opponents scoring well.",
     "Write every power-ranking blurb as a short narrative about the TEAM and its season/week trajectory, not as a recap of individual players.",
     "Lead with the team's identity, current direction, and league context: momentum, consistency, volatility, resilience, depth, roster construction, manager decisions, matchup results, standings pressure, or playoff outlook.",
     "Build a clear team-level story with cause and effect. Explain what the team's results or trends say about its outlook; do not merely list facts.",
