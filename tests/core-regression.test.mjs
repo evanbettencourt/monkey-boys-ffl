@@ -32,7 +32,7 @@ assert.match(app, /\/rosters/);
 
 // The default week follows Sleeper's active week (Tuesday 12:00 a.m. ET
 // rollover), with latest-completed-week + 1 used only before NFL state loads.
-assert.match(app, /Tuesday 12:00 a\.m\. Eastern rollover/);
+assert.match(app, /12:00 a\.m\. Eastern Tuesday/);
 const weekFunction = app.match(/function getDefaultLeagueWeek\(latestCompletedWeek = getLatestCompletedWeek\(\)\) \{([\s\S]*?)\n\}/);
 assert.ok(weekFunction, "Default league week helper is missing");
 const makeDefaultWeek = new Function("state", "getWeeksToLoad", "num",
@@ -58,11 +58,11 @@ assert.match(app, /value="playoffPct">Playoff Appearance %/);
 assert.match(app, /if\(key==="playoffPct"\)/);
 assert.match(app, /PLAYOFF APP %/);
 
-// Week 12 parlay picks must occupy their own week and map to the correct managers.
+// Week 12 and Week 13 parlay picks must occupy their own weeks and map to the correct managers.
 const parlayWeeksMatch = app.match(/const PARLAY_WEEKS=(\[[\s\S]*?\])\s*\nconst PARLAY_PLACERS=/);
 assert.ok(parlayWeeksMatch, "Parlay week data declaration is missing");
 const parlayWeeks = new Function("return " + parlayWeeksMatch[1])();
-assert.equal(parlayWeeks.length, 12, "Week 12 picks must be a separate week");
+assert.equal(parlayWeeks.length, 13, "Week 13 picks must be a separate week");
 const parlayManagers = ["Evan","Tanz","Ben","Brandon","Colby","Joey","Marc","Butta","Lee","Ders","Pat","Kevin"];
 const week11Text = JSON.stringify(parlayWeeks[10]);
 assert.ok(!week11Text.includes("Chris Rodriguez"), "Week 12 picks must not be nested in Week 11");
@@ -85,6 +85,22 @@ const placerMatch = app.match(/const PARLAY_PLACERS=(\[[\s\S]*?\]);/);
 assert.ok(placerMatch, "Parlay placer data is missing");
 const parlayPlacers = new Function("return " + placerMatch[1])();
 assert.equal(parlayPlacers[11], "Ders", "Ders placed the Week 12 parlay");
+assert.equal(parlayPlacers[12], "Joey", "Joey placed the Week 13 parlay");
+const week13 = parlayWeeks[12];
+assert.equal(week13.length, 12, "Week 13 must have one slot per manager");
+const week13ByManager = Object.fromEntries(parlayManagers.map((manager, i) => [manager, week13[i]]));
+assert.equal(week13ByManager.Evan, "Chris Rodriguez Jr. anytime TD");
+assert.equal(week13ByManager.Tanz, "N/A");
+assert.equal(week13ByManager.Ben, "Jameson Williams O25.5 longest reception");
+assert.equal(week13ByManager.Brandon, "James Cook anytime TD");
+assert.equal(week13ByManager.Colby, "Chuba Hubbard anytime TD");
+assert.equal(week13ByManager.Joey, "Lions -6.5");
+assert.equal(week13ByManager.Marc, "Cam Ward 180+ passing yards");
+assert.equal(week13ByManager.Butta, "Sam LaPorta anytime TD");
+assert.equal(week13ByManager.Lee, "DeVonta Smith O71.5 receiving yards");
+assert.equal(week13ByManager.Ders, "N/A");
+assert.equal(week13ByManager.Pat, "Chase Brown U38.5 rushing yards");
+assert.equal(week13ByManager.Kevin, "Jacory Croskey-Merritt anytime TD");
 for (const [name,id] of [["chris rodriguez","10219"],["tommy devito","11292"],["quinshon judkins","12512"],["drake london","8112"]]) {
   assert.match(app, new RegExp('"' + name + '": "' + id + '"'), name + " should use the verified Sleeper player ID");
 }
