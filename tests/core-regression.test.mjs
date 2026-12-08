@@ -30,19 +30,18 @@ assert.match(app, /\/league\//);
 assert.match(app, /\/users/);
 assert.match(app, /\/rosters/);
 
-// The default week follows Sleeper's active week (Tuesday 12:00 a.m. ET
-// rollover), with latest-completed-week + 1 used only before NFL state loads.
+// The default week is the latest fully completed week, bounded by Sleeper's active week.
 assert.match(app, /12:00 a\.m\. Eastern Tuesday/);
 const weekFunction = app.match(/function getDefaultLeagueWeek\(latestCompletedWeek = getLatestCompletedWeek\(\)\) \{([\s\S]*?)\n\}/);
 assert.ok(weekFunction, "Default league week helper is missing");
 const makeDefaultWeek = new Function("state", "getWeeksToLoad", "num",
   `return function (latestCompletedWeek) { ${weekFunction[1]} }`);
-const getDefaultWeek = makeDefaultWeek({ nflState: { week: 13 } }, () => 17, Number);
-assert.equal(getDefaultWeek(12), 13, "Sleeper active week should be the default");
+const getDefaultWeek = makeDefaultWeek({ nflState: { week: 14 } }, () => 17, Number);
+assert.equal(getDefaultWeek(13), 13, "The latest completed week should be the default");
 const fallbackWeek = makeDefaultWeek({ nflState: null }, () => 17, Number);
-assert.equal(fallbackWeek(12), 13, "Fallback should advance beyond the latest completed week");
-const activeWeek = makeDefaultWeek({ nflState: { week: 12 } }, () => 17, Number);
-assert.equal(activeWeek(11), 12, "An in-progress week should remain selected");
+assert.equal(fallbackWeek(12), 12, "Fallback should use the latest completed week");
+const activeWeek = makeDefaultWeek({ nflState: { week: 13 } }, () => 17, Number);
+assert.equal(activeWeek(12), 12, "An in-progress week should not replace the latest completed week");
 
 
 
