@@ -2259,8 +2259,8 @@ function renderParlays(){
   state.parlayHistoryLoading=true;
   (async()=>{
    try {
-    for(let start=1;start<=12;start+=3){
-     await Promise.all(Array.from({length:Math.min(3,13-start)},(_,j)=>loadParlayWeek(start+j)));
+    for(let start=1;start<=13;start+=3){
+     await Promise.all(Array.from({length:Math.min(3,14-start)},(_,j)=>loadParlayWeek(start+j)));
      if(!$("parlays-content")?.hidden)renderParlays();
     }
    } finally {
