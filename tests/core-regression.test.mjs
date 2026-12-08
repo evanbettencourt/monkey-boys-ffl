@@ -20,7 +20,7 @@ assert.match(rankingsReport, /Could the blurb stand without naming a player/);
 assert.match(rankingsReport, /MANDATORY EVALUATION RULE — POINTS AGAINST IS NEVER A NEGATIVE/);
 assert.match(rankingsReport, /Never use points against \(PA\) as a negative/);
 assert.match(rankingsReport, /cannot play defense/);
-assert.match(rankingsReport, /high PA may support the interpretation that its record understates its true strength/);
+assert.match(rankingsReport, /If PA is discussed, frame it neutrally as strength of schedule context/);
 assert.match(rankingsReport, /never as a standalone ranking boost or penalty/);
 assert.match(rankingsReport, /lines\.push\(EDITORIAL_DIRECTIVE\)/);
 
