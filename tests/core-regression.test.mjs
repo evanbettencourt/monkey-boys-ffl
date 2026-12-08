@@ -102,13 +102,14 @@ assert.equal(week13ByManager.Lee, "DeVonta Smith O71.5 receiving yards");
 assert.equal(week13ByManager.Ders, "N/A");
 assert.equal(week13ByManager.Pat, "Chase Brown U38.5 rushing yards");
 assert.equal(week13ByManager.Kevin, "Jacory Croskey-Merritt anytime TD");
-for (const [name,id] of [["chris rodriguez","10219"],["tommy devito","11292"],["quinshon judkins","12512"],["drake london","8112"]]) {
+for (const [name,id] of [["chris rodriguez","10219"],["tommy devito","11292"],["quinshon judkins","12512"],["drake london","8112"],["jacory croskey merritt","12533"]]) {
   assert.match(app, new RegExp('"' + name + '": "' + id + '"'), name + " should use the verified Sleeper player ID");
 }
 assert.match(app, /"chris rodriguez": \{position:"RB",team:"JAX"\}/);
 assert.match(app, /"tommy devito": \{position:"QB",team:"NE"\}/);
 assert.match(app, /"quinshon judkins": \{position:"RB",team:"CLE"\}/);
 assert.match(app, /"drake london": \{position:"WR",team:"ATL"\}/);
+assert.match(app, /"jacory croskey merritt": \{position:"RB",team:"WAS",full_name:"Jacory Croskey-Merritt"\}/);
 assert.match(app, /"kenneth walker": "8151"/);
 
  
@@ -133,6 +134,10 @@ const kennethDirectory = {
 assert.equal(resolvePlayer(kennethDirectory,"Kenneth Walker III")?.[0],"8151",
   "Kenneth Walker must resolve to the canonical directory key, not the stale nested ID 4634");
 assert.match(app, /"kenneth walker": \{position:"RB",team:"KC"\}/);
+const jacoryFallback = resolvePlayer({},"Jacory Croskey-Merritt");
+assert.equal(jacoryFallback?.[0],"12533","Jacory Croskey-Merritt should resolve to Sleeper ID 12533 even when absent from a directory snapshot");
+assert.equal(jacoryFallback?.[1]?.position,"RB");
+assert.equal(jacoryFallback?.[1]?.team,"WAS");
 
 
  // Playoff status tags must use actual standings wins and a dynamic
