@@ -292,6 +292,31 @@ const EDITORIAL_EDITIONS = {
       "2-0 weeks: Colby, Marc, Evan, Brandon and Lee",
       "Playoff picture: Colby, Ben, Kevin and Marc have clinched; Butta and Lee are eliminated"
     ]
+  },
+  13: {
+    date: "DECEMBER 8, 2026",
+    rankings: [
+      { manager: "Kevin", note: "Kevin makes the jump to the top spot heading into the playoffs. The Anthony Richardson trade addresses the one clear hole on his roster, adding upside at QB2. Bucky Irving continues to be amazing, while Carnell Tate is beginning a second-half surge. Even without Puka Nacua, this team has found ways to get stronger at exactly the right time." },
+      { manager: "Ben", note: "Ben remains one of the strongest teams in the league, but there is some volatility hiding in this roster. Saquon Barkley, Luther Burden, Jameson Williams, and Travis Kelce all bring some week-to-week uncertainty, creating the possibility of a down performance at the wrong time. With three straight wins needed to take home the championship, even a great team can be caught on an off week. Ben has the firepower to win it all, but he'll need some consistency when it matters most." },
+      { manager: "Marc", note: "Kenneth Walker is back like he never left. Getting an elite running back back into the lineup gives Marc a significant spark and another dimension to an already competitive roster. With that added firepower, this is a team capable of going toe-to-toe with anyone in the league." },
+      { manager: "Colby", note: "Quarterback continues to be the biggest question mark for Colby. The rest of the roster has enough talent and depth to compete, but the playoff stretch puts more pressure on getting consistent production from the QB position. It may be worth exploring whether some of that depth at other positions could be converted into a meaningful upgrade under center." },
+      { manager: "Evan", note: "All eyes will be on Jahmyr Gibbs' practice reports heading into the playoffs. Evan has already clinched, so there's no need to chase a win this week, but Gibbs' availability could ultimately determine this team's ceiling. If he's healthy, the weekly upside from Gibbs and Brock Purdy gives Evan a legitimate path to a championship. If Gibbs is unavailable for the playoff run, Evan is cooked." },
+      { manager: "Brandon", note: "Joe Milton came crashing back down to earth after last week's electric performance, while Chris Olave struggled with Spencer Rattler at quarterback. Getting Bhayshul Tuten back into the lineup would certainly help, but right now Brandon's roster looks more vulnerable than it did a week ago. This is starting to look like a matchup that playoff teams would be happy to draw in the first round." },
+      { manager: "Pat", note: "Pat and Joey were the final two teams fighting for the remaining playoff spots, but both came up short. Pat's season ends after a year in which the team showed flashes of competitiveness but ultimately couldn't put together enough wins to qualify. The focus now shifts to looking ahead to a fresh start next season." },
+      { manager: "Joey", note: "Joey was right there in the final push for a playoff spot, but ultimately fell short alongside Pat. There was enough underlying production to make the race interesting, but the results never quite came together when they needed to. With playoff hopes officially gone, it's time to look ahead to a fresh start next season." },
+      { manager: "Lee", note: "Lee's playoff hopes were already over, making Justin Jefferson's massive performance feel more like a glimpse of what could have been than a meaningful late-season turnaround. The talent is still capable of producing huge weeks, but the consistency and results weren't there when it mattered." },
+      { manager: "Butta", note: "Butta's season has been difficult to salvage since the Drake Maye and A.J. Brown injuries derailed the roster. Having Joe Burrow, the QB1 in a superflex league, and still missing the playoffs is a tough outcome. Injuries combined with several disappointing draft picks elsewhere left too many holes to overcome, and the roster never recovered from those setbacks." },
+      { manager: "Ders", note: "What a way to end a 15-game losing streak. Ders put together the highest-scoring performance of the week, with Rome Odunze, Zach Charbonnet, Josh Allen, and Caleb Williams all clearing 20 points. The dominant win also officially moves Ders out of last place, giving the team a much-needed finish to an otherwise brutal season." },
+      { manager: "Tanz", note: "It's officially last place for Tanz, which means it's time to start shopping for that puzzle before the Christmas sales disappear. The season was largely lost at the draft, with nearly the entire top nine rounds failing to deliver: Lamar Jackson, De'Von Achane, Jeremiyah Love, Emeka Egbuka, Baker Mayfield, TreVeyon Henderson, Tucker Kraft, and Jonathan Brooks. George Pickens in the fourth round was the lone saving grace in an otherwise disastrous draft. The headlamp and 500-piece puzzle are waiting." }
+    ],
+    headline: "Kevin takes the top spot as the playoff field is set",
+    feature: "Week 13 reshapes the top of the Power Rankings just in time for the playoffs. Kevin takes over No. 1 after addressing his QB2 weakness, while Ben remains a major title threat despite some week-to-week volatility. Marc gets Kenneth Walker back, and Evan's playoff ceiling now hinges on Jahmyr Gibbs' health. At the other end, Pat and Joey were the final teams chasing playoff spots but both came up short; Ders ends a 15-game losing streak with the week's highest score and officially avoids last place.",
+    notes: [
+      "New No. 1: Kevin takes over the top spot heading into the playoffs",
+      "Top score: Ders — 138.84 points",
+      "Playoff field: Kevin, Ben, Marc, Colby, Evan and Brandon",
+      "Last-place race: Ders' Week 13 win officially moves him out of last place; Tanz finishes last"
+    ]
   }
 };
 function renderPowerRankings(week) {
