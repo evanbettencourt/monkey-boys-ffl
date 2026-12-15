@@ -525,8 +525,9 @@ async function init() {
       state.nflState = value;
       state.currentWeek = Math.max(1, Math.min(18, num(value?.week) || state.currentWeek || 1));
       state.matchupWeek = state.currentWeek;
-      if (state.teams?.size && !state.weekManuallySelected) {
-        renderWeek(getDefaultLeagueWeek());
+      if (state.teams?.size) {
+        if (!state.weekManuallySelected) renderWeek(getDefaultLeagueWeek());
+        else renderLeagueStatus(state.selectedWeek || getDefaultLeagueWeek());
       }
       return value;
     })
