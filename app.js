@@ -2280,9 +2280,9 @@ function renderParlays(){
  const totalPicks=weeks.reduce((n,w)=>n+w.picks.length,0);
  const settledPicks=weeks.reduce((n,w)=>n+w.picks.filter(p=>["HIT","MISS","PUSH"].includes(p.result.status)).length,0);
  const totalHits=weeks.reduce((n,w)=>n+w.picks.filter(p=>p.result.status==="HIT").length,0);
- const placerRecords=PARLAY_MANAGERS.map(manager=>({manager,weeks:weeks.filter(w=>w.placer===manager||(manager==="Ben"&&w.placer==="Ben (random spin)")).length}))
+ const placementWeeks=manager=>weeks.filter(w=>w.week!==1&&w.placer===manager).map(w=>w.week);
+ const placerRecords=PARLAY_MANAGERS.map(manager=>({manager,weeks:placementWeeks(manager).length}))
   .sort((a,b)=>b.weeks-a.weeks||a.manager.localeCompare(b.manager));
- const placementWeeks=manager=>weeks.filter(w=>w.placer===manager||(manager==="Ben"&&w.placer==="Ben (random spin)")).map(w=>w.week);
  const memberRecords=PARLAY_MANAGERS.map(manager=>{
   const picks=weeks.flatMap(w=>w.picks.filter(p=>p.manager===manager));
   const hits=picks.filter(p=>p.result.status==="HIT").length;
@@ -2294,7 +2294,7 @@ function renderParlays(){
  }).sort((a,b)=>b.rate-a.rate||b.hits-a.hits||a.misses-b.misses||a.manager.localeCompare(b.manager));
  target.innerHTML=
   '<div class="parlay-summary"><div><span class="parlay-kicker">2026 SEASON</span><strong>'+weeks.length+'</strong><small>WEEKS WITH PICKS</small></div><div><span class="parlay-kicker">LEAGUE PICKS</span><strong>'+totalPicks+'</strong><small>RECORDED SELECTIONS</small></div><div><span class="parlay-kicker">CORRECT PICKS</span><strong>'+totalHits+'</strong><small>'+settledPicks+' SETTLED</small></div></div>'+
-  '<section class="parlay-placement-panel"><div class="parlay-panel-heading"><span class="parlay-kicker">WHO PLACED?</span><h2>Parlay Placement Tracker</h2><p>Number of weekly parlays placed by each manager.</p></div><div class="parlay-placement-list">'+placerRecords.map(m=>'<div class="parlay-placement-row"><strong>'+escapeHtml(m.manager)+'</strong><span>'+m.weeks+'</span><small>'+(placementWeeks(m.manager).length?'Weeks '+placementWeeks(m.manager).join(", "):'No placements')+'</small></div>').join("")+'</div></section>'+
+  '<section class="parlay-placement-panel"><div class="parlay-panel-heading"><span class="parlay-kicker">WHO PLACED?</span><h2>Parlay Placement Tracker</h2><p>Number of weekly parlays placed by each manager.</p></div><div class="parlay-placement-list">'+placerRecords.map(m=>'<div class="parlay-placement-row"><strong>'+escapeHtml(m.manager)+'</strong><span>'+m.weeks+'</span><small>'+(m.manager==="Ben"?'Week 1: Random draw'+(placementWeeks(m.manager).length?' · Weeks '+placementWeeks(m.manager).join(", "):''):(placementWeeks(m.manager).length?'Weeks '+placementWeeks(m.manager).join(", "):'No placements'))+'</small></div>').join("")+'</div></section>'+
   '<div class="parlay-dashboard"><section class="parlay-weeks-panel"><div class="parlay-panel-heading"><span class="parlay-kicker">WEEK BY WEEK</span><h2>Parlay History</h2></div>'+
   '<div class="parlay-week-list">'+weeks.map(({week,picks,placer})=>{
    const hits=picks.filter(p=>p.result.status==="HIT").length;
