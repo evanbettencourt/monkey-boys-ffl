@@ -523,7 +523,7 @@ async function init() {
   const nflStatePromise = fetchJson("/state/nfl", { attempts: 1, timeoutMs: 6000 })
     .then(value => {
       state.nflState = value;
-      state.currentWeek = Math.max(1, Math.min(14, num(value?.week) || state.currentWeek || 1));
+      state.currentWeek = Math.max(1, Math.min(18, num(value?.week) || state.currentWeek || 1));
       state.matchupWeek = state.currentWeek;
       if (state.teams?.size && !state.weekManuallySelected) {
         renderWeek(getDefaultLeagueWeek());
@@ -586,7 +586,7 @@ async function init() {
     const cachedCompleted = Array.from({ length: maxWeek }, (_, index) => index + 1)
       .filter(week => (state.weeks[week] || []).filter(match => num(match.points) > 0).length >= state.teams.size);
     const cachedLatest = cachedCompleted.length ? Math.max(...cachedCompleted) : 0;
-    state.currentWeek = Math.max(1, Math.min(14, num(state.nflState?.week) || cachedLatest + 1));
+    state.currentWeek = Math.max(1, Math.min(18, num(state.nflState?.week) || cachedLatest + 1));
     state.matchupWeek = state.currentWeek;
     // Allow the independent NFL-state request to update currentWeek when it arrives.
     nflStatePromise.then(() => renderScheduleComparison());
