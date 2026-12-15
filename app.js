@@ -2261,7 +2261,7 @@ function renderParlays(){
  const totalPicks=weeks.reduce((n,w)=>n+w.picks.length,0);
  const settledPicks=weeks.reduce((n,w)=>n+w.picks.filter(p=>["HIT","MISS","PUSH"].includes(p.result.status)).length,0);
  const totalHits=weeks.reduce((n,w)=>n+w.picks.filter(p=>p.result.status==="HIT").length,0);
- const placerRecords=PARLAY_MANAGERS.map(manager=>({manager,weeks:weeks.filter(w=>w.placer===manager).length}))
+ const placerRecords=PARLAY_MANAGERS.map(manager=>({manager,weeks:weeks.filter(w=>w.placer===manager||(manager==="Ben"&&w.placer==="Ben (random spin)")).length}))
   .sort((a,b)=>b.weeks-a.weeks||a.manager.localeCompare(b.manager));
  const mostPlacements=Math.max(...placerRecords.map(m=>m.weeks));
  const leastPlacements=Math.min(...placerRecords.map(m=>m.weeks));
