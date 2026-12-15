@@ -317,6 +317,26 @@ const EDITORIAL_EDITIONS = {
       "Playoff field: Kevin, Ben, Marc, Colby, Evan and Brandon",
       "Last-place race: Ders' Week 13 win officially moves him out of last place; Tanz finishes last"
     ]
+  },
+  14: {
+    date: "DECEMBER 15, 2026",
+    rankings: [
+      { manager: "Kevin", note: "Kevin finishes the regular season at the top, and the moves he made down the stretch are a big reason why. Adding Carnell Tate and Anthony Richardson gives this roster the boost it needed, addressing key spots and adding another layer of upside just as the playoffs begin. With the league's highest point total and the No. 1 seed locked up, Kevin has put himself in position to make a serious run at the title." },
+      { manager: "Ben", note: "Ben closes the regular season with a statement, putting up 152.54 to beat Evan and remind everyone how dangerous this roster can be. The one thing to watch heading into Week 15 is Trevor Lawrence, who is in concussion protocol. Ben doesn't have a QB3 on the roster, so if Lawrence can't go, the quarterback situation could become a real problem in a hurry. The firepower is there; that is the biggest question mark." },
+      { manager: "Colby", note: "Colby's regular-season résumé is elite: a 21-7 record, the league's second-highest point total, and the best all-play mark. Chuba Hubbard also looks to have wrapped up the Steal of the Draft award, currently sitting as the RB2 in both total points and points per game. The quarterback room remains the swing factor, but this week's 42 combined points from Sam Darnold and Geno Smith showed what it can look like when things click. If Colby gets that kind of production in the playoffs, he'll be a tough out." },
+      { manager: "Marc", note: "Marc has the roster to make a run, but the last month and a half has exposed some real inconsistency. The regular-season finish was another reminder that this team hasn't always been able to put together a complete week, and that has to change now. One strong performance isn't enough in this bracket; Marc needs to string together a few good weeks in a row if he wants to be playing for the title." },
+      { manager: "Evan", note: "Evan enters the playoffs with plenty of talent, but Week 14 showed just how fragile this team can be. Jahmyr Gibbs missing the matchup was a major blow, and there's no guarantee he'll be back for Week 15. Hopefully he returns, because this roster's ceiling changes dramatically with Gibbs in the lineup. Without him, the margin for error gets very thin." },
+      { manager: "Brandon", note: "Brandon looks like the weakest of the six playoff teams heading into the bracket, but there is at least a path to a late surge. Getting Bhayshul Tuten and D'Andre Swift back should give the running back room the lift it has been missing and make the lineup more competitive. The receiving talent can still make noise, but Brandon needs those reinforcements to turn into production quickly." }
+    ],
+    headline: "Kevin leads the playoff field as six teams get their shot",
+    feature: "The regular season is in the books, and the playoff field is set. Kevin holds the top spot after a dominant year and some timely additions, while Ben and Colby bring two of the strongest scoring profiles into the postseason. Marc needs to find some consistency, Evan is waiting on Jahmyr Gibbs' health, and Brandon will need his returning running backs to make an immediate difference. Six teams are still alive, and now every week matters.",
+    notes: [
+      "Regular-season No. 1: Kevin — 22-6, league-high 1,640.44 points",
+      "Top Week 14 score: Colby — 154.90 points",
+      "Playoff field: Kevin, Ben, Colby, Marc, Evan and Brandon",
+      "Quarterback watch: Trevor Lawrence's concussion protocol status is a key question for Ben",
+      "Injury watch: Jahmyr Gibbs' availability is a major factor for Evan"
+    ]
   }
 };
 function renderPowerRankings(week) {
@@ -2263,8 +2283,7 @@ function renderParlays(){
  const totalHits=weeks.reduce((n,w)=>n+w.picks.filter(p=>p.result.status==="HIT").length,0);
  const placerRecords=PARLAY_MANAGERS.map(manager=>({manager,weeks:weeks.filter(w=>w.placer===manager||(manager==="Ben"&&w.placer==="Ben (random spin)")).length}))
   .sort((a,b)=>b.weeks-a.weeks||a.manager.localeCompare(b.manager));
- const mostPlacements=Math.max(...placerRecords.map(m=>m.weeks));
- const leastPlacements=Math.min(...placerRecords.map(m=>m.weeks));
+ const placementWeeks=manager=>weeks.filter(w=>w.placer===manager||(manager==="Ben"&&w.placer==="Ben (random spin)")).map(w=>w.week);
  const memberRecords=PARLAY_MANAGERS.map(manager=>{
   const picks=weeks.flatMap(w=>w.picks.filter(p=>p.manager===manager));
   const hits=picks.filter(p=>p.result.status==="HIT").length;
@@ -2276,7 +2295,7 @@ function renderParlays(){
  }).sort((a,b)=>b.rate-a.rate||b.hits-a.hits||a.misses-b.misses||a.manager.localeCompare(b.manager));
  target.innerHTML=
   '<div class="parlay-summary"><div><span class="parlay-kicker">2026 SEASON</span><strong>'+weeks.length+'</strong><small>WEEKS WITH PICKS</small></div><div><span class="parlay-kicker">LEAGUE PICKS</span><strong>'+totalPicks+'</strong><small>RECORDED SELECTIONS</small></div><div><span class="parlay-kicker">CORRECT PICKS</span><strong>'+totalHits+'</strong><small>'+settledPicks+' SETTLED</small></div></div>'+
-  '<section class="parlay-placement-panel"><div class="parlay-panel-heading"><span class="parlay-kicker">WHO PLACED?</span><h2>Parlay Placement Tracker</h2><p>Number of weekly parlays placed by each manager.</p></div><div class="parlay-placement-list">'+placerRecords.map(m=>'<div class="parlay-placement-row"><strong>'+escapeHtml(m.manager)+'</strong><span>'+m.weeks+'</span><small>'+(m.weeks===mostPlacements&&mostPlacements>0?'MOST':m.weeks===leastPlacements?'LEAST':'')+'</small></div>').join("")+'</div></section>'+
+  '<section class="parlay-placement-panel"><div class="parlay-panel-heading"><span class="parlay-kicker">WHO PLACED?</span><h2>Parlay Placement Tracker</h2><p>Number of weekly parlays placed by each manager.</p></div><div class="parlay-placement-list">'+placerRecords.map(m=>'<div class="parlay-placement-row"><strong>'+escapeHtml(m.manager)+'</strong><span>'+m.weeks+'</span><small>'+(placementWeeks(m.manager).length?'Weeks '+placementWeeks(m.manager).join(", "):'No placements')+'</small></div>').join("")+'</div></section>'+
   '<div class="parlay-dashboard"><section class="parlay-weeks-panel"><div class="parlay-panel-heading"><span class="parlay-kicker">WEEK BY WEEK</span><h2>Parlay History</h2></div>'+
   '<div class="parlay-week-list">'+weeks.map(({week,picks,placer})=>{
    const hits=picks.filter(p=>p.result.status==="HIT").length;
