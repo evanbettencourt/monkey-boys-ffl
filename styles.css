@@ -1762,6 +1762,17 @@ body:has(.pr-page:not([hidden])) footer{width:min(100%,1180px);margin:0 auto;pad
 .mu-side.side-a .mu-score-stack{justify-self:end}.mu-side.side-b .mu-score-stack{justify-self:start}
 @media(max-width:600px){.mu-side.side-a,.mu-side.side-b{grid-template-columns:minmax(0,.78fr) minmax(0,1fr) minmax(0,.86fr);gap:3px}}
 
+/* Parlay placement tracker */
+.parlay-placement-panel{margin:0 0 24px;padding:17px 20px;border:1px solid var(--line);border-radius:12px;background:var(--panel)}
+.parlay-placement-panel .parlay-panel-heading{margin-bottom:12px}
+.parlay-placement-panel h2{margin:4px 0;font-size:17px}
+.parlay-placement-panel p{margin:4px 0 0;color:var(--muted);font-size:11px}
+.parlay-placement-list{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px}
+.parlay-placement-row{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:3px 8px;padding:9px 10px;border:1px solid var(--line);border-radius:8px;background:var(--panel2)}
+.parlay-placement-row strong{font-size:11px}
+.parlay-placement-row>span{font:700 13px var(--mono)}
+.parlay-placement-row small{grid-column:1/-1;color:var(--muted);font:600 8px var(--mono);letter-spacing:.1em}
+@media(max-width:760px){.parlay-placement-list{grid-template-columns:repeat(2,minmax(0,1fr))}.parlay-placement-panel{padding:14px}}
 /* Parlays grading states */
 .parlay-result.hit,.parlay-week-result.hit{color:#57d98b}
 .parlay-result.miss,.parlay-week-result.miss{color:#ff6b75}
