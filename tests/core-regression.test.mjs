@@ -133,7 +133,7 @@ assert.equal(week14ByManager.Lee, "Jayden Daniels U27.5 rushing yards");
 assert.equal(week14ByManager.Ders, "Josh Allen O0.5 interceptions");
 assert.equal(week14ByManager.Pat, "Chase Brown U29.5 rushing yards");
 assert.equal(week14ByManager.Kevin, "George Kittle O49.5 receiving yards");
-assert.ok(app.includes("const placerRecords=PARLAY_MANAGERS.map(manager=>({manager,weeks:weeks.filter(w=>w.placer===manager).length}))"), "Parlay page must track placement counts by manager");
+assert.ok(app.includes("manager===\"Ben\"&&w.placer===\"Ben (random spin)\""), "Parlay page must count Ben's random-spin placement");
 for (const [name,id] of [["chris rodriguez","10219"],["tommy devito","11292"],["quinshon judkins","12512"],["drake london","8112"],["jacory croskey merritt","12533"]]) {
   assert.match(app, new RegExp('"' + name + '": "' + id + '"'), name + " should use the verified Sleeper player ID");
 }
