@@ -48,6 +48,9 @@ assert.match(app, /\/rosters/);
 
 // The default week is the latest fully completed week, bounded by Sleeper's active week.
 assert.match(app, /12:00 a\.m\. Eastern Tuesday/);
+assert.equal((app.match(/Math\\.min\\(18, num\\((?:value\\?\\.week|state\\.nflState\\?\\.week)/g)||[]).length, 2,
+  "Active NFL week must not be capped at the final regular-season week");
+assert.match(app, /activeWeek>=playoffStart/, "The phase tracker must switch to playoffs at the configured playoff start week");
 const weekFunction = app.match(/function getDefaultLeagueWeek\(latestCompletedWeek = getLatestCompletedWeek\(\)\) \{([\s\S]*?)\n\}/);
 assert.ok(weekFunction, "Default league week helper is missing");
 const makeDefaultWeek = new Function("state", "getWeeksToLoad", "num",
