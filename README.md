@@ -44,3 +44,7 @@ The index is a weighted composite:
 - 15% — recent scoring form (last three available weeks)
 
 The power index is intended as a fun league comparison, not an official Sleeper ranking.
+
+## Static asset caching
+
+Cloudflare Pages serves the HTML with revalidation and caches versioned static assets (`app.js`, `styles.css`, `js/*`, and `assets/*`) for up to one year. Whenever you change one of those files, update its version query string in `index.html` so browsers request the new content. Keep the HTML entry point revalidating so visitors discover the latest asset versions.
