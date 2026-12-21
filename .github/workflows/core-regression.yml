@@ -23,8 +23,12 @@ jobs:
         uses: actions/setup-node@v4
         with:
           node-version: 22
-      - name: Check app.js syntax
-        run: node --check app.js
+      - name: Check JavaScript syntax
+        run: |
+          node --check app.js
+          node --check functions/api/sleeper-projections/[[path]].js
+          node --check functions/api/sleeper-stats/[[path]].js
+          node --check functions/api/nfl-schedule.js
       - name: Check core app invariants
         run: node tests/core-regression.test.mjs
 
