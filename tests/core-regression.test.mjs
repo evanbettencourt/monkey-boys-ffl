@@ -2,6 +2,8 @@ import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
 
 const html = await readFile("index.html", "utf8");
+const css = await readFile("styles.css", "utf8");
+const headers = await readFile("_headers", "utf8");
 const app = await readFile("app.js", "utf8");
 const sleeperPlayersApi = await readFile("functions/api/sleeper-players.js", "utf8");
 const revealScript = await readFile("js/power-rankings-reveal.js", "utf8");
@@ -23,6 +25,20 @@ assert.match(rankingsReport, /cannot play defense/);
 assert.match(rankingsReport, /If PA is discussed, frame it neutrally as strength of schedule context/);
 assert.match(rankingsReport, /never as a standalone ranking boost or penalty/);
 assert.match(rankingsReport, /lines\.push\(EDITORIAL_DIRECTIVE\)/);
+
+
+// Static-asset performance safeguards: versioned assets may be cached for a
+// year, while the HTML entry point must revalidate to pick up new versions.
+assert.match(html, /styles\\.css\\?v=20261221-performance/);
+assert.match(html, /app\\.js\\?v=20261221-performance/);
+assert.match(html, /family=DM\\+Mono:[^"]*DM\\+Sans:[^"]*display=swap/);
+assert.doesNotMatch(html, /family=Inter/);
+assert.doesNotMatch(css, /font-family\\s*:\\s*Inter/i);
+assert.match(headers, /^\\/\\s*\\n\\s*Cache-Control: public, max-age=0, must-revalidate/m);
+assert.match(headers, /^\\/app\\.js\\s*\\n\\s*Cache-Control: public, max-age=31536000, immutable/m);
+assert.match(headers, /^\\/styles\\.css\\s*\\n\\s*Cache-Control: public, max-age=31536000, immutable/m);
+assert.equal((html.match(/<main\\b/g) || []).length, 1, "HTML must contain one main landmark");
+assert.match(app, /loading="lazy" decoding="async"/, "Manager avatars should load lazily and decode asynchronously");
 
 // Every navigation tab must have exactly one matching panel.
 const tabs = [...html.matchAll(/class="nav-tab[^"]*"[^>]*data-tab="([^"]+)"/g)].map(m => m[1]);
