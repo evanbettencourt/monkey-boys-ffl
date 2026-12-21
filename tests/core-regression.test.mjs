@@ -38,6 +38,8 @@ assert.doesNotMatch(css, /font-family:Inter/i);
 assert.ok(headers.includes("/\n  Cache-Control: public, max-age=0, must-revalidate"));
 assert.ok(headers.includes("/app.js\n  Cache-Control: public, max-age=31536000, immutable"));
 assert.ok(headers.includes("/styles.css\n  Cache-Control: public, max-age=31536000, immutable"));
+assert.ok(headers.includes("/js/*\n  Cache-Control: public, max-age=86400"));
+assert.ok(headers.includes("/assets/*\n  Cache-Control: public, max-age=86400"));
 assert.equal((html.match(/<main\b/g) || []).length, 1, "HTML must contain one main landmark");
 assert.ok(app.includes('loading="lazy" decoding="async"'), "Manager avatars should load lazily and decode asynchronously");
 
