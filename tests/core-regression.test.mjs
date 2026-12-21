@@ -29,16 +29,17 @@ assert.match(rankingsReport, /lines\.push\(EDITORIAL_DIRECTIVE\)/);
 
 // Static-asset performance safeguards: versioned assets may be cached for a
 // year, while the HTML entry point must revalidate to pick up new versions.
-assert.match(html, /styles\\.css\\?v=20261221-performance/);
-assert.match(html, /app\\.js\\?v=20261221-performance/);
-assert.match(html, /family=DM\\+Mono:[^"]*DM\\+Sans:[^"]*display=swap/);
-assert.doesNotMatch(html, /family=Inter/);
-assert.doesNotMatch(css, /font-family\\s*:\\s*Inter/i);
-assert.match(headers, /^\\/\\s*\\n\\s*Cache-Control: public, max-age=0, must-revalidate/m);
-assert.match(headers, /^\\/app\\.js\\s*\\n\\s*Cache-Control: public, max-age=31536000, immutable/m);
-assert.match(headers, /^\\/styles\\.css\\s*\\n\\s*Cache-Control: public, max-age=31536000, immutable/m);
-assert.equal((html.match(/<main\\b/g) || []).length, 1, "HTML must contain one main landmark");
-assert.match(app, /loading="lazy" decoding="async"/, "Manager avatars should load lazily and decode asynchronously");
+assert.ok(html.includes("styles.css?v=20261221-performance"));
+assert.ok(html.includes("app.js?v=20261221-performance"));
+assert.ok(html.includes("family=DM+Mono:wght@400;500&family=DM+Sans:"));
+assert.ok(html.includes("display=swap"));
+assert.ok(!html.includes("family=Inter"), "Unused Inter font download should stay removed");
+assert.doesNotMatch(css, /font-family:Inter/i);
+assert.ok(headers.includes("/\n  Cache-Control: public, max-age=0, must-revalidate"));
+assert.ok(headers.includes("/app.js\n  Cache-Control: public, max-age=31536000, immutable"));
+assert.ok(headers.includes("/styles.css\n  Cache-Control: public, max-age=31536000, immutable"));
+assert.equal((html.match(/<main\b/g) || []).length, 1, "HTML must contain one main landmark");
+assert.ok(app.includes('loading="lazy" decoding="async"'), "Manager avatars should load lazily and decode asynchronously");
 
 // Every navigation tab must have exactly one matching panel.
 const tabs = [...html.matchAll(/class="nav-tab[^"]*"[^>]*data-tab="([^"]+)"/g)].map(m => m[1]);
