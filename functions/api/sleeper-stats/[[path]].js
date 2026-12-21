@@ -34,7 +34,8 @@ export async function onRequestGet(context) {
     upstreamUrl.searchParams.set("season_type", seasonType);
 
     const upstream = await fetch(upstreamUrl.toString(), {
-      headers: { "Accept": "application/json" }
+      headers: { "Accept": "application/json" },
+      cf: { cacheTtl: 300, cacheEverything: true }
     });
 
     const headers = new Headers();

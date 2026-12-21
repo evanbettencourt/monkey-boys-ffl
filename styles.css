@@ -596,10 +596,10 @@ html,body{background:#17132b;color:var(--text);font-family:"DM Sans",Arial,sans-
 /* Power Rankings keeps the shared site header and navigation. */
 .pr-page{width:100%;min-height:calc(100vh - 112px);margin:0;color:var(--jfl-cream);
   background:linear-gradient(165deg,#121122 0%,#131228 55%,#17142F 100%);
-  font-family:Inter,system-ui,sans-serif}
+  font-family:var(--sans)}
 .pr-shell{display:flex;align-items:flex-start;gap:26px;max-width:1178px;margin:0 auto;padding:28px 0 60px}
 .pr-stage{flex:1 1 auto;min-width:0;max-width:880px}
-.pr-rail{width:192px;flex:0 0 auto;position:sticky;top:16px;padding:32px 0 0 0;font-family:Inter,system-ui,sans-serif}
+.pr-rail{width:192px;flex:0 0 auto;position:sticky;top:16px;padding:32px 0 0 0;font-family:var(--sans)}
 .pr-rail .label{font-size:9px;letter-spacing:.16em;text-transform:uppercase;font-weight:800;color:var(--jfl-light-purple);margin-bottom:9px;padding-left:9px}
 .pr-archive{display:flex;flex-direction:column;gap:2px;margin-top:0}
 .pr-archive-item{display:block;width:100%;text-decoration:none;padding:7px 9px;margin-bottom:2px;border-radius:7px;border-left:2px solid transparent;
@@ -635,7 +635,7 @@ html,body{background:#17132b;color:var(--text);font-family:"DM Sans",Arial,sans-
 .pr-chart-bar-item i.win{background:#57F26B}.pr-chart-bar-item i.loss{background:#F2685C}.pr-chart-bar-item i.even{background:#D5943B}
 .pr-chart-bar-item b{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:#3B1E78;font-size:9px}
 .pr-chart-median-divider{flex:0 0 0;width:0;height:140px;align-self:flex-end;margin:0 3px 18px;border-left:2px dashed #17152F99}
-.pr-chart-note,.pr-tbl-note{font-family:Inter,system-ui,sans-serif;font-size:12px;line-height:1.5;color:rgba(245,244,235,.45);margin:9px 2px 0}
+.pr-chart-note,.pr-tbl-note{font-family:var(--sans);font-size:12px;line-height:1.5;color:rgba(245,244,235,.45);margin:9px 2px 0}
 .pr-board{display:flex;flex-direction:column;margin-top:22px;gap:9px}
 .pr-card{display:grid;grid-template-columns:62px minmax(0,1fr);gap:15px;align-items:start;padding:14px 16px;border-radius:10px;
   background:rgba(255,255,255,.03);margin-bottom:0;border:0;border-left:4px solid var(--sp,var(--tc));transform-origin:50% 100%}
@@ -655,7 +655,7 @@ html,body{background:#17132b;color:var(--text);font-family:"DM Sans",Arial,sans-
 .pr-meta .rec{font-weight:800}.pr-meta .rec .w{color:#57F26B}.pr-meta .rec .l{color:#F2685C}.pr-meta .rec .dash{color:rgba(245,244,235,.3);margin:0 2px}
 .pr-meta .pf,.pr-meta .pa,.pr-meta .ap{color:rgba(245,244,235,.5);font-weight:600}
 .bl-wrap{overflow:hidden}
-.pr-mid .bl{font-family:Inter,system-ui,sans-serif;font-size:15px;color:rgba(245,244,235,.78);margin:0;line-height:1.55}
+.pr-mid .bl{font-family:var(--sans);font-size:15px;color:rgba(245,244,235,.78);margin:0;line-height:1.55}
 .pr-empty{color:rgba(245,244,235,.5);font-size:14px;font-style:italic;padding:6px 0}
 .pr-h2{font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--jfl-light-purple);font-weight:800;margin:26px 0 12px;border-bottom:2px solid var(--jfl-purple-bright);padding-bottom:6px}
 .pr-standings{--pr-tbl-bg:#17152F;--pr-tbl-line:rgba(255,255,255,.08);--pr-freeze:118px;overflow:hidden;margin-top:28px}

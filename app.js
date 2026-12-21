@@ -13,7 +13,7 @@ const initials = (name) => (name || "?").trim().split(/\s+/).slice(0,2).map(x =>
 const escapeHtml = (s) => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 function teamFor(rosterId) { return state.teams.get(Number(rosterId)); }
 function avatarMarkup(team, sizeClass = "") {
-  if (team?.avatar) return `<img class="avatar ${sizeClass}" src="https://sleepercdn.com/avatars/thumbs/${encodeURIComponent(team.avatar)}" alt="" onerror="this.style.display='none'">`;
+  if (team?.avatar) return `<img class="avatar ${sizeClass}" src="https://sleepercdn.com/avatars/thumbs/${encodeURIComponent(team.avatar)}" alt="" loading="lazy" decoding="async" onerror="this.style.display='none'">`;
   return `<span class="avatar-fallback ${sizeClass}">${escapeHtml(initials(team?.name))}</span>`;
 }
 function teamName(team) { return escapeHtml(team?.name || "Unknown team"); }

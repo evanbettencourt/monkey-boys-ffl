@@ -8,7 +8,8 @@ export async function onRequestGet(context) {
     }
 
     const upstream = await fetch(upstreamUrl.toString(), {
-      headers: { "Accept": "application/json" }
+      headers: { "Accept": "application/json" },
+      cf: { cacheTtl: 300, cacheEverything: true }
     });
     const headers = new Headers();
     headers.set("Content-Type", upstream.headers.get("Content-Type") || "application/json");
